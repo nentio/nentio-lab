@@ -75,13 +75,13 @@ impl Illustration {
     /// Motion was paused: stop anything running and show the finished result.
     pub fn rest(&mut self) {
         if let Self::Waves(w) = self {
-            w.pause();
+            w.stop();
         }
         self.complete();
     }
 
-    /// Carries out a control's action. `animate` is false when the visitor's system asks
-    /// for reduced motion; the result is then shown at once. Returns whether the action
+    /// Carries out a control's action. `animate` is false when motion is paused or
+    /// reduced; the result is then shown at once. Returns whether the action
     /// applies to this illustration.
     pub fn act(&mut self, action: Action, animate: bool) -> bool {
         match (self, action) {
@@ -114,10 +114,10 @@ impl Illustration {
         }
     }
 
-    /// Advances its own clock. `ease` is false under reduced motion.
-    pub fn step(&mut self, dt: f64, ease: bool) {
+    /// Advances its own clock.
+    pub fn step(&mut self, dt: f64) {
         match self {
-            Self::Waves(w) => w.step(dt, ease),
+            Self::Waves(w) => w.step(dt),
             Self::Lorenz(l) => l.step(dt),
             Self::Search(s) => s.step(dt),
             Self::Parse(x) => x.step(dt),
@@ -175,10 +175,8 @@ mod tests {
             };
             ill.act(Action::Again, true);
             ill.act(Action::Play, true);
+            ill.step(1.0 / 60.0);
             ill.rest();
-            for _ in 0..600 {
-                ill.step(1.0 / 60.0, true);
-            }
             assert!(!ill.is_running(), "{name}");
             let mut scene = Scene::default();
             ill.draw(&mut scene);

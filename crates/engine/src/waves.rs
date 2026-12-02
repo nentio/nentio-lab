@@ -116,9 +116,10 @@ impl Waves {
         self.profile_alpha = 1.0;
     }
 
-    /// Stops the waves, easing to rest.
-    pub fn pause(&mut self) {
+    /// Stops the waves at once, for when all motion is paused.
+    pub fn stop(&mut self) {
         self.target = 0.0;
+        self.speed = 0.0;
     }
 
     /// Starts or stops the waves; the full picture is shown either way.
@@ -144,12 +145,9 @@ impl Waves {
         self.target > 0.0 || self.speed > 0.003
     }
 
-    /// Advances the waves; with `ease` false the speed changes at once.
-    pub fn step(&mut self, dt: f64, ease: bool) {
+    /// Advances the waves, easing their speed towards playing or still.
+    pub fn step(&mut self, dt: f64) {
         self.speed += (self.target - self.speed) * (dt * 1.4).min(1.0);
-        if !ease && self.target > 0.0 {
-            self.speed = self.target;
-        }
         self.phase = (self.phase + self.speed * dt / PERIOD).rem_euclid(1.0);
     }
 
@@ -245,23 +243,26 @@ mod tests {
         waves.toggle_playing();
         assert!(waves.is_playing() && waves.is_running());
         for _ in 0..120 {
-            waves.step(1.0 / 60.0, true);
+            waves.step(1.0 / 60.0);
         }
         assert!(waves.speed > 0.8);
         waves.toggle_playing();
         for _ in 0..600 {
-            waves.step(1.0 / 60.0, true);
+            waves.step(1.0 / 60.0);
         }
         assert!(!waves.is_running());
         assert!((0.0..1.0).contains(&waves.phase));
     }
 
     #[test]
-    fn reduced_motion_skips_easing() {
+    fn stopping_is_immediate() {
         let mut waves = Waves::new();
         waves.toggle_playing();
-        waves.step(1.0 / 60.0, false);
-        assert_eq!(waves.speed, 1.0);
+        for _ in 0..120 {
+            waves.step(1.0 / 60.0);
+        }
+        waves.stop();
+        assert!(!waves.is_playing() && !waves.is_running());
     }
 
     #[test]

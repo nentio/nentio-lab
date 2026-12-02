@@ -70,6 +70,22 @@ test.describe('with the runtime', () => {
     expect(found).toEqual([]);
   });
 
+  test('while motion is paused, controls show their result at once', async ({ page }) => {
+    await page.goto('/');
+    await page.locator(motionButton).click();
+    await expect(page.locator(motionButton)).toHaveText(/Play motion/);
+    for (const name of ['lorenz', 'waves']) {
+      const figure = page.locator(`[data-illustration="${name}"]`);
+      await figure.scrollIntoViewIfNeeded();
+      await figure.locator('[data-action="again"], [data-action="play"]').click();
+      const canvas = `[data-illustration="${name}"] canvas`;
+      await page.waitForTimeout(100);
+      const shown = await snapshot(page, canvas);
+      await page.waitForTimeout(400);
+      expect(await snapshot(page, canvas), name).toBe(shown);
+    }
+  });
+
   test('the thread is drawn as the page scrolls', async ({ page }) => {
     await page.goto('/');
     const path = page.locator('[data-thread-path]').first();
