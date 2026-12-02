@@ -257,8 +257,8 @@ impl Choreography {
             }
         }
         if let Some(tip) = &self.tip {
-            let (x, y, on_day) = f.tip.map_or((-40.0, -40.0, false), |t| {
-                (t.x - 3.5, t.y - 3.5, t.ground == Ground::Day)
+            let (x, y, ground) = f.tip.map_or((-40.0, -40.0, Ground::Night), |t| {
+                (t.x - 3.5, t.y - 3.5, t.ground)
             });
             b.clear();
             let _ = write!(b, "{x:.1}");
@@ -266,7 +266,12 @@ impl Choreography {
             b.clear();
             let _ = write!(b, "{y:.1}");
             set_attribute(tip, "y", b);
-            set_attribute(tip, "data-ground", if on_day { "day" } else { "night" });
+            let ground = match ground {
+                Ground::Day => "day",
+                Ground::Night => "night",
+                Ground::Twilight => "twilight",
+            };
+            set_attribute(tip, "data-ground", ground);
         }
         if let Some(opening) = &self.opening {
             if f.hero_shift > 0.0 {

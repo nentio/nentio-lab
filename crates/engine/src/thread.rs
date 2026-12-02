@@ -460,15 +460,19 @@ impl Thread {
         // The pen's tip, where the drawing has reached.
         frame.tip = (live && drawn > 1.0 && drawn < total - 1.0).then(|| {
             let p = self.point_at(drawn);
-            let on_day = domes.iter().enumerate().any(|(i, d)| {
-                d.ground == Ground::Day
-                    && p[1] > d.y_at(p[0])
-                    && domes.get(i + 1).is_none_or(|next| p[1] < next.y_at(p[0]))
-            });
+            // The ground of the last horizon above the tip; above them all, the night.
+            let ground = domes
+                .iter()
+                .enumerate()
+                .find(|&(i, d)| {
+                    p[1] > d.y_at(p[0])
+                        && domes.get(i + 1).is_none_or(|next| p[1] < next.y_at(p[0]))
+                })
+                .map_or(Ground::Night, |(_, d)| d.ground);
             Tip {
                 x: p[0],
                 y: p[1],
-                ground: if on_day { Ground::Day } else { Ground::Night },
+                ground,
             }
         });
 
@@ -945,6 +949,19 @@ mod tests {
             })
         ));
         assert!(frame.night.starts_with("M-50 -50H1490.0V6302.0H-50Z"));
+        t.frame(
+            Viewport {
+                top: 4300.0,
+                height: 900.0,
+            },
+            true,
+            &mut frame,
+        );
+        let tip = frame.tip.map(|t| (t.y, t.ground));
+        assert!(
+            matches!(tip, Some((y, Ground::Twilight)) if y > 4500.0 && y < 5400.0),
+            "{tip:?}"
+        );
         assert!(!frame.day.is_empty() && !frame.twilight.is_empty());
     }
 
