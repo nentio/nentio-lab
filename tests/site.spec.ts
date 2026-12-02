@@ -49,11 +49,15 @@ test.describe('with the runtime', () => {
     await expect.poll(() => snapshot(page, hero)).not.toBe(first);
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    // The change takes effect on the next frame.
-    await page.waitForTimeout(100);
-    const still = await snapshot(page, hero);
-    await page.waitForTimeout(300);
-    expect(await snapshot(page, hero)).toBe(still);
+    // The change takes effect on a later frame: wait until the opening holds still.
+    let still = '';
+    await expect
+      .poll(async () => {
+        still = await snapshot(page, hero);
+        await page.waitForTimeout(300);
+        return (await snapshot(page, hero)) === still;
+      })
+      .toBe(true);
 
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await expect.poll(() => snapshot(page, hero)).not.toBe(still);
