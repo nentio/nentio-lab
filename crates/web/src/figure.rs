@@ -147,7 +147,12 @@ impl Figure {
 
     /// A control was pressed.
     pub fn act(&mut self, action: Action, motion: Motion) {
-        self.taken = true;
+        // A control takes over from the scroll for good, from the complete picture.
+        if !self.taken {
+            self.taken = true;
+            self.illustration.complete();
+            self.needs_draw = true;
+        }
         self.scrubbed = false;
         // With motion paused or reduced, a control shows its result at once.
         if self.illustration.act(action, motion.enabled()) {
