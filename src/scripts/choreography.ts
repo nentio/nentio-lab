@@ -135,7 +135,8 @@ export class Choreography {
 
     const wrap = root.querySelector<HTMLElement>('.wrap');
     const contentLeft = (wrap ? this.rel(wrap).x + (parseFloat(getComputedStyle(wrap).paddingLeft) || 0) : 64);
-    const wide = W > 980, laneL = contentLeft / 2, laneR = W - contentLeft / 2, lane = wide ? laneR : laneL;
+    // Same test as the stylesheet's breakpoint (which counts the scrollbar, unlike offsetWidth).
+    const wide = !window.matchMedia('(max-width: 980px)').matches, laneL = contentLeft / 2, laneR = W - contentLeft / 2, lane = wide ? laneR : laneL;
     const side = (a: Rect | null, b: Rect | null) => !!(a && b && Math.abs(a.y - b.y) < 40 && b.x > a.r - 1);
     const pts: Pt[] = [];
     const add = (x: number, y: number) => {
