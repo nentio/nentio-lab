@@ -220,7 +220,12 @@ pub fn start() -> Result<()> {
         elements.extend(a.figures.iter().map(|f| f.canvas().clone().into()));
         elements.extend(a.philosophy.iter().map(|p| p.canvas().clone().into()));
         observed = elements;
-        a.show_controls(&root);
+        // Pausing motion only means something if a moving part started.
+        if a.hero.is_some() || a.philosophy.is_some() || !a.figures.is_empty() {
+            for button in &a.motion_controls {
+                button.set_hidden(false);
+            }
+        }
         a.update_motion_controls();
         a.request_frame();
     }
@@ -241,6 +246,10 @@ pub fn start() -> Result<()> {
             with_app(&w, |app| {
                 if let Some(h) = &mut app.hero {
                     h.remeasure();
+                }
+                // Labels drawn on canvases in a fallback font are drawn again.
+                for f in &mut app.figures {
+                    f.redraw();
                 }
                 app.layout_changed = true;
                 app.request_frame();
@@ -394,15 +403,6 @@ impl App {
                 }
             }
             dom::set_attribute(button, "data-state", if on { "on" } else { "off" });
-        }
-    }
-
-    /// Controls only work with the runtime, so they stay hidden until it is running.
-    fn show_controls(&self, root: &Element) {
-        if let Ok(list) = find_all::<HtmlElement>(root, "[data-runtime-only]") {
-            for el in list {
-                el.set_hidden(false);
-            }
         }
     }
 }

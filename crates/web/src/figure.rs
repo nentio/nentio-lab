@@ -78,6 +78,10 @@ impl Figure {
             progress: None,
             needs_draw: true,
         };
+        // Its controls work now, so they can be shown.
+        for hidden in find_all::<HtmlElement>(container, "[data-runtime-only]")? {
+            hidden.set_hidden(false);
+        }
         Ok(Some((figure, controls)))
     }
 
@@ -120,6 +124,11 @@ impl Figure {
             self.illustration.scrub(p);
             self.needs_draw = true;
         }
+    }
+
+    /// Draws again, for example once the fonts its labels use have loaded.
+    pub const fn redraw(&mut self) {
+        self.needs_draw = true;
     }
 
     /// Motion was paused: stop and show the finished result.
