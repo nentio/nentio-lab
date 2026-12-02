@@ -20,18 +20,38 @@ interface ParseData {
 const D = data as ParseData;
 const APPEAR = [1.1, 1.55, 2.0, 2.45];
 const LIT = [4.35, 4.0, 3.65, 3.3];
+/** Length of the timeline, in seconds when it plays by itself. */
+const END = 5.6;
 const font = (px: number) => px + "px 'IBM Plex Mono', ui-monospace, Menlo, monospace";
 const cl = (x: number) => Math.min(1, Math.max(0, x));
 
-/** The hero's stream-function formula: tokenised, parsed into a tree, evaluated, drawn. */
+/**
+ * The hero's stream-function formula: tokenised, parsed into a tree, evaluated, drawn.
+ * Scroll-linked: the same timeline, scrubbed by scroll position instead of time.
+ */
 export class ParseFigure extends Figure {
   private t = -1;
 
   mount(): void {
     this.frameTime = 1 / 30;
-    this.button('again')?.addEventListener('click', () => this.run(this.reduce));
+    this.button('again')?.addEventListener('click', () => {
+      this.take();
+      this.run(this.reduce);
+    });
     this.start();
     this.t = this.allowed() ? -1 : 99;
+    this.scrubTick();
+    this.draw();
+  }
+
+  applyP(p: number): void {
+    this.active = false;
+    this.t = END * cl(p / 0.9);
+  }
+
+  finish(): void {
+    this.t = 99;
+    this.active = false;
     this.draw();
   }
 
@@ -42,22 +62,19 @@ export class ParseFigure extends Figure {
   onEnter(): void {
     if (this.entered) return;
     this.entered = true;
-    if (this.t >= 0) return;
+    if (this.scrubbing() || this.t >= 0) return;
     if (!this.allowed()) {
       this.t = 99;
       this.draw();
       return;
     }
     this.later(() => {
-      if (!this.dead) this.run(false);
+      if (!this.dead && !this.scrubbing()) this.run(false);
     });
   }
 
   onMotionChange(): void {
-    if (this.t < 0 && !this.allowed()) {
-      this.t = 99;
-      this.draw();
-    }
+    if (!this.allowed()) this.finish();
   }
 
   private run(instant: boolean): void {
@@ -70,7 +87,7 @@ export class ParseFigure extends Figure {
   step(dt: number): void {
     if (!this.active) return;
     this.t += dt;
-    if (this.t > 5.6) this.active = false;
+    if (this.t > END) this.active = false;
   }
 
   draw(): void {

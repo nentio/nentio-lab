@@ -1,9 +1,17 @@
 import { Figure } from '../figure';
 
-/** Two-source interference; a screen on the right records the bands. */
+const cl = (x: number) => Math.min(1, Math.max(0, x));
+
+/**
+ * Two-source interference; a screen on the right records the bands.
+ * Scroll-linked: the waves spread from their sources, then the screen's record appears.
+ */
 export class WavesFigure extends Figure {
   private ph = 0.35;
   private v = 0;
+  /** How far the wavefronts have spread from the sources, in design units. */
+  private reach = 1e9;
+  private profA = 1;
   private target = 0;
   private autoEnd = 0;
   private closer = false;
@@ -14,6 +22,9 @@ export class WavesFigure extends Figure {
   mount(): void {
     this.frameTime = 1 / 30;
     this.button('play')?.addEventListener('click', () => {
+      this.take();
+      this.reach = 1e9;
+      this.profA = 1;
       if (this.target > 0) this.setPlaying(false);
       else this.setPlaying(true);
       this.autoEnd = 0;
@@ -30,6 +41,19 @@ export class WavesFigure extends Figure {
     });
     this.start();
     this.init();
+    this.scrubTick();
+    this.draw();
+  }
+
+  applyP(p: number): void {
+    this.reach = 598 * cl(p / 0.7);
+    this.ph = (0.35 + p * 2.2) % 1;
+    this.profA = cl((p - 0.62) / 0.2);
+  }
+
+  finish(): void {
+    this.reach = 1e9;
+    this.profA = 1;
     this.draw();
   }
 
@@ -46,9 +70,10 @@ export class WavesFigure extends Figure {
   onEnter(): void {
     if (this.entered) return;
     this.entered = true;
+    if (this.scrubbing()) return;
     if (!this.allowed()) return;
     this.later(() => {
-      if (this.dead || !this.allowed()) return;
+      if (this.dead || !this.allowed() || this.scrubbing()) return;
       this.setPlaying(true);
       this.autoEnd = performance.now() + 9000;
       this.kick();
@@ -112,6 +137,7 @@ export class WavesFigure extends Figure {
       ctx.beginPath();
       for (let k = 0; k < 46; k++) {
         const r = (k + this.ph) * lam;
+        if (r > this.reach) break;
         if (r < 2) continue;
         ctx.moveTo(sx + r, y);
         ctx.arc(sx, y, r, 0, Math.PI * 2);
@@ -133,6 +159,7 @@ export class WavesFigure extends Figure {
     ctx.fillRect(sx - 3, 291, 6, 6);
     ctx.fillStyle = this.pen('deep');
     ctx.fillRect(scr, 0, 132, 480);
+    ctx.globalAlpha = this.profA;
     ctx.strokeStyle = this.pen('ink');
     ctx.lineWidth = 1.25 / s;
     ctx.beginPath();
@@ -140,5 +167,6 @@ export class WavesFigure extends Figure {
     ctx.stroke();
     ctx.fillStyle = this.pen('glow');
     ctx.fillRect(this.peak[0] - 3.5, this.peak[1] - 3.5, 7, 7);
+    ctx.globalAlpha = 1;
   }
 }

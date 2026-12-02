@@ -8,7 +8,10 @@ const GOAL: [number, number] = [420, 48];
 const MAX_NODES = 1400;
 const MIN_NODES = 520;
 
-/** A random tree search (RRT) spreading around obstacles until one path reaches the goal. */
+/**
+ * A random tree search (RRT) spreading around obstacles until one path reaches the goal.
+ * Scroll-linked: one complete search is grown in order as the reader scrolls, then its path is traced.
+ */
 export class SearchFigure extends Figure {
   private k = 0;
   private r: () => number = Math.random;
@@ -17,13 +20,45 @@ export class SearchFigure extends Figure {
   private par: number[] = [];
   private found = -1;
   private pathT = 0;
+  /** Nodes shown while scroll-linked; null shows all. */
+  private nShow: number | null = null;
+  private scrRun = false;
 
   mount(): void {
     this.frameTime = 1 / 30;
-    this.button('again')?.addEventListener('click', () => this.newRun(this.reduce));
+    this.button('again')?.addEventListener('click', () => {
+      this.take();
+      this.newRun(this.reduce);
+    });
     this.start();
     if (!this.allowed()) this.newRun(true);
+    this.scrubTick();
     this.draw();
+  }
+
+  applyP(p: number): void {
+    if (!this.scrRun) {
+      this.k = 0;
+      this.newRun(true);
+      this.scrRun = true;
+    }
+    const total = this.X?.length ?? 1;
+    this.nShow = Math.max(1, Math.round(total * Math.min(1, p / 0.8)));
+    this.pathT = Math.min(1, Math.max(0, (p - 0.8) / 0.18));
+  }
+
+  finish(): void {
+    this.complete();
+    this.nShow = null;
+    this.pathT = 1;
+    this.active = false;
+    this.draw();
+  }
+
+  /** Grow the current tree until it finds the goal or reaches its size limit. */
+  private complete(): void {
+    let g = 0;
+    while (this.X && this.found < 0 && this.X.length < MAX_NODES && g++ < 400) this.grow(20);
   }
 
   wants(): boolean {
@@ -33,18 +68,20 @@ export class SearchFigure extends Figure {
   onEnter(): void {
     if (this.entered) return;
     this.entered = true;
-    if (this.X) return;
+    if (this.scrubbing() || this.X) return;
     if (!this.allowed()) {
       this.newRun(true);
       return;
     }
     this.later(() => {
-      if (!this.dead && !this.X) this.newRun(false);
+      if (!this.dead && !this.X && !this.scrubbing()) this.newRun(false);
     });
   }
 
   onMotionChange(): void {
-    if (!this.X && !this.allowed()) this.newRun(true);
+    if (this.allowed()) return;
+    if (!this.X) this.newRun(true);
+    else this.finish();
   }
 
   private free(x: number, y: number): boolean {
@@ -64,10 +101,10 @@ export class SearchFigure extends Figure {
     this.par = [-1];
     this.found = -1;
     this.pathT = 0;
+    this.nShow = null;
     this.active = !instant;
     if (instant) {
-      let g = 0;
-      while (this.found < 0 && this.X.length < MAX_NODES && g++ < 400) this.grow(20);
+      this.complete();
       this.pathT = 1;
     }
     this.kick();
@@ -127,7 +164,7 @@ export class SearchFigure extends Figure {
     }
     const X = this.X, Y = this.Y, par = this.par;
     if (X) {
-      const n = X.length, old = Math.floor(n * 0.6), fresh = Math.max(1, n - 14);
+      const n = this.nShow === null ? X.length : Math.min(this.nShow, X.length), old = Math.floor(n * 0.6), fresh = Math.max(1, n - 14);
       const edges = (a: number, b: number, pen: string, w: number) => {
         if (b <= a) return;
         ctx.strokeStyle = this.pen(pen);

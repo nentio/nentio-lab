@@ -5,9 +5,14 @@ const N = 9000;
 interface Run {
   pts: Float32Array;
   n: number;
+  /** Traced by the scroll rather than by time. */
+  scr?: boolean;
 }
 
-/** The Lorenz system traced step by step; each run starts 0.001 from the last. */
+/**
+ * The Lorenz system traced step by step; each run starts 0.001 from the last.
+ * Scroll-linked: the trajectory is integrated once and traced as far as the reader has scrolled.
+ */
 export class LorenzFigure extends Figure {
   private k = 0;
   private cur: Run | null = null;
@@ -15,9 +20,29 @@ export class LorenzFigure extends Figure {
 
   mount(): void {
     this.frameTime = 1 / 30;
-    this.button('again')?.addEventListener('click', () => this.newRun(this.reduce));
+    this.button('again')?.addEventListener('click', () => {
+      this.take();
+      this.newRun(this.reduce);
+    });
     this.start();
     if (!this.allowed()) this.newRun(true);
+    this.scrubTick();
+    this.draw();
+  }
+
+  applyP(p: number): void {
+    if (!this.cur?.scr) {
+      this.prev = null;
+      this.cur = { pts: this.integrate(0.1), n: 2, scr: true };
+      this.k = 1;
+    }
+    this.active = false;
+    this.cur.n = 2 + (N - 2) * Math.min(1, p / 0.92);
+  }
+
+  finish(): void {
+    if (this.cur) this.cur.n = N;
+    this.active = false;
     this.draw();
   }
 
@@ -28,18 +53,20 @@ export class LorenzFigure extends Figure {
   onEnter(): void {
     if (this.entered) return;
     this.entered = true;
-    if (this.cur) return;
+    if (this.scrubbing() || this.cur) return;
     if (!this.allowed()) {
       this.newRun(true);
       return;
     }
     this.later(() => {
-      if (!this.dead && !this.cur) this.newRun(false);
+      if (!this.dead && !this.cur && !this.scrubbing()) this.newRun(false);
     });
   }
 
   onMotionChange(): void {
-    if (!this.cur && !this.allowed()) this.newRun(true);
+    if (this.allowed()) return;
+    if (!this.cur) this.newRun(true);
+    else this.finish();
   }
 
   private integrate(x0: number): Float32Array {

@@ -1,4 +1,5 @@
 import { motion } from './motion';
+import { canScroll, clamp01, onScrollFrame } from './scroll';
 
 /** Fallback pen colours (night theme) when a CSS variable can't be read. */
 const NIGHT_PENS: Record<string, string> = {
@@ -10,6 +11,11 @@ const NIGHT_PENS: Record<string, string> = {
  * Shared engine for the animated canvas illustrations.
  * Handles DPR-aware sizing, theme pens, visibility (only animate when on screen
  * and the tab is visible), a frame-limited loop and reduced motion.
+ *
+ * A figure that defines applyP() is scroll-linked: while motion is on and the
+ * page can scroll, it shows progress p ∈ [0, 1] of its drawing as it crosses the
+ * view, forward and back. Its own button takes over from the scroll (take());
+ * when scrubbing stops for any other reason, finish() shows it complete.
  */
 export abstract class Figure {
   readonly root: HTMLElement;
@@ -36,6 +42,10 @@ export abstract class Figure {
   private ro?: ResizeObserver;
   private unsub?: () => void;
   private onVis?: () => void;
+  private unscroll?: () => void;
+  private taken = false;
+  private scrubbed = false;
+  private sp = -1;
   protected timer?: ReturnType<typeof setTimeout>;
 
   constructor(root: HTMLElement) {
@@ -54,6 +64,10 @@ export abstract class Figure {
   onEnter?(): void;
   onResize?(): void;
   onMotionChange?(): void;
+  /** Show the drawing at scroll progress p. */
+  applyP?(p: number): void;
+  /** Show the drawing complete and still. */
+  finish?(): void;
 
   /** Reduced motion: interactions complete instantly. */
   get reduce(): boolean {
@@ -123,8 +137,10 @@ export abstract class Figure {
       });
       this.ro.observe(this.cv);
     }
+    if (this.applyP) this.unscroll = onScrollFrame(() => this.scrubTick());
     this.unsub = motion.subscribe(() => {
       this.onMotionChange?.();
+      this.scrubTick();
       this.pens = null;
       this.kick();
       this.draw();
@@ -143,6 +159,7 @@ export abstract class Figure {
     this.io?.disconnect();
     this.ro?.disconnect();
     this.unsub?.();
+    this.unscroll?.();
     if (this.onVis) document.removeEventListener('visibilitychange', this.onVis);
     if (this.timer) clearTimeout(this.timer);
   }
@@ -199,6 +216,40 @@ export abstract class Figure {
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
+  }
+
+  scrubbing(): boolean {
+    return !!this.applyP && !this.taken && this.allowed() && canScroll();
+  }
+
+  /** 0 as the drawing's top rises past 95% of the view, 1 once it is about half-way up. */
+  private scrollP(): number {
+    const r = this.cv.getBoundingClientRect(), vh = window.innerHeight;
+    return clamp01((vh * 0.95 - r.top) / (vh * 0.5 + r.height * 0.5));
+  }
+
+  scrubTick(): void {
+    if (!this.applyP || this.dead) return;
+    if (!this.scrubbing()) {
+      if (this.scrubbed && !this.taken) {
+        this.scrubbed = false;
+        this.finish?.();
+      }
+      return;
+    }
+    const p = this.scrollP();
+    if (p !== this.sp || !this.scrubbed) {
+      this.sp = p;
+      this.scrubbed = true;
+      this.applyP(p);
+      this.draw();
+    }
+  }
+
+  /** The visitor's own button takes over from the scroll. */
+  protected take(): void {
+    this.taken = true;
+    this.scrubbed = false;
   }
 
   /** Schedule fn after this figure's entrance delay. */
