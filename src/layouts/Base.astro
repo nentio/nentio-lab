@@ -1,0 +1,47 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+
+// GitHub Pages cannot send headers, so the policy is a meta element. The page loads only
+// its own files; WebAssembly needs 'wasm-unsafe-eval' to compile. Development keeps the
+// dev server's injected scripts and styles working by leaving the policy out.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#151923" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <!-- The design has no icon yet; an empty one stops browsers requesting /favicon.ico. -->
+    <link rel="icon" href="data:," />
+  </head>
+  <body class="th-night">
+    <slot />
+    <script>
+      import '../scripts/runtime';
+    </script>
+  </body>
+</html>

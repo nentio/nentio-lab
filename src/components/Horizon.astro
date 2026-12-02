@@ -1,0 +1,23 @@
+---
+// A change of ground: the next ground rises as a wide, low horizon, with three faint
+// lines reaching up before it. The scroll choreography bends it; this is its shape at rest.
+interface Props {
+  /** Theme of the ground above. */
+  from: 'night' | 'day' | 'twilight';
+  /** The ground this horizon opens onto. */
+  to: 'night' | 'day' | 'twilight';
+  /** Rises into the opening above instead of following it. */
+  dawn?: boolean;
+}
+const { from, to, dawn = false } = Astro.props;
+const theme = { night: 'th-night', day: 'th-day', twilight: 'th-ocean' }[from];
+const edge = (y: number) => `M0 ${y} A 5010.6 5010.6 0 0 1 1440 ${y}`;
+---
+<div class:list={[theme, 'sec', 'tx', { 'tx-dawn': dawn }]} data-horizon={to} aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path data-edge d={edge(108)} fill="none" stroke-width="1" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+    <path data-edge d={edge(93)} fill="none" stroke-width="1" stroke-linecap="round" vector-effect="non-scaling-stroke" stroke-dasharray="1 7"></path>
+    <path data-edge d={edge(73)} fill="none" stroke-width="1" stroke-linecap="round" vector-effect="non-scaling-stroke" stroke-dasharray="1 12"></path>
+    <path data-dome class="dome" d="M0 120 A 5010.6 5010.6 0 0 1 1440 120 Z"></path>
+  </svg>
+</div>

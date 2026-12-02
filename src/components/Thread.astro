@@ -1,0 +1,15 @@
+---
+// The single thread drawn as the reader travels down the page, taking the colour of each
+// ground it crosses. The runtime routes it through the layout; without it, nothing shows.
+---
+<svg class="thread" data-thread aria-hidden="true">
+  <defs>
+    <clipPath id="thread-night"><path data-clip="night" d="M0 0Z" clip-rule="evenodd"></path></clipPath>
+    <clipPath id="thread-day"><path data-clip="day" d="M0 0Z"></path></clipPath>
+    <clipPath id="thread-twilight"><path data-clip="twilight" d="M0 0Z"></path></clipPath>
+  </defs>
+  <path class="on-night" data-thread-path clip-path="url(#thread-night)" d="M0 0"></path>
+  <path class="on-day" data-thread-path clip-path="url(#thread-day)" d="M0 0"></path>
+  <path class="on-twilight" data-thread-path clip-path="url(#thread-twilight)" d="M0 0"></path>
+  <rect data-tip x="-40" y="-40" width="7" height="7"></rect>
+</svg>

@@ -1,0 +1,41 @@
+---
+// One illustration of an area of work: a canvas the runtime draws on, its controls, and
+// a caption. Controls only work with the runtime, so they appear with it.
+interface Control {
+  action: 'again' | 'play' | 'cancellation';
+  /** Label; for a toggle, the label while it is off. */
+  label: string;
+  /** For a toggle, the label while it is on. */
+  on?: string;
+  /** Exposes the toggle's state as pressed or not. */
+  pressed?: boolean;
+}
+interface Props {
+  name: 'waves' | 'lorenz' | 'search' | 'parse';
+  label: string;
+  controls: Control[];
+}
+const { name, label, controls } = Astro.props;
+---
+<figure class="stack">
+  <div class="illustration stack" data-illustration={name}>
+    <canvas role="img" aria-label={label}></canvas>
+    <div class="controls" data-runtime-only hidden>
+      {
+        controls.map((c) => (
+          <button
+            type="button"
+            class="ctl"
+            data-action={c.action}
+            data-on={c.on}
+            data-off={c.on ? c.label : undefined}
+            aria-pressed={c.pressed}
+          >
+            {c.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption class="cap"><b>Illustration</b> <slot /></figcaption>
+</figure>
