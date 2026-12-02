@@ -280,8 +280,10 @@ mod tests {
 
     #[test]
     fn every_seed_in_use_reaches_the_goal_through_free_space() {
+        // Visitors can press "Search again" any number of times; cover far more runs
+        // than anyone will.
         let mut s = Search::new();
-        for _ in 0..12 {
+        for _ in 0..200 {
             s.search_again(false);
             assert!(s.found, "run {} found no path", s.runs);
             assert!(s.nodes.len() >= MIN_NODES_FOR_GOAL && s.nodes.len() <= MAX_NODES);
