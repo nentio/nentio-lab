@@ -392,6 +392,11 @@ button:focus-visible {
   color: var(--muted);
 }
 
+/* The contact address keeps the muted text around it, and brightens on hover. */
+.contact-link {
+  color: inherit;
+}
+
 /* ---------- the opening ---------- */
 .hero {
   position: relative;
