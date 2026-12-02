@@ -66,12 +66,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offse
 .flow .vis{position:absolute;left:0;top:0;width:100%;height:100%;visibility:hidden;pointer-events:none}
 .flow .vis span{position:absolute;left:0;top:0;white-space:pre;will-change:transform}
 .flow .br-m{display:none}
-.motion-btn{position:absolute;right:56px;bottom:24px;z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border:0;border-radius:2px;background:var(--ground);color:var(--muted);font-family:'Public Sans',system-ui,sans-serif;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:color 120ms}
-.motion-btn:hover{color:var(--ink)}
-.mi{position:relative;display:block;width:10px;height:10px;flex:none}
-.mi.pause::before,.mi.pause::after{content:'';position:absolute;top:0;width:3px;height:10px;background:currentColor}
-.mi.pause::before{left:1px}.mi.pause::after{right:1px}
-.mi.play::before{content:'';position:absolute;left:1px;top:0;border-left:9px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
 
 /* Section transitions */
 .tx svg{display:block;width:100%;height:88px}
@@ -101,7 +95,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offse
 .fig-ctls{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:4px}
 .ctl{font-family:'Public Sans',system-ui,sans-serif;font-size:15px;line-height:22px;font-weight:500;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--strong);padding:10px 0 6px;min-height:44px;cursor:pointer}
 .ctl:hover{border-bottom-color:var(--glow)}
-.ctl:focus-visible,.motion-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.ctl:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .fig-readout{display:flex;flex-wrap:wrap;column-gap:20px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;line-height:22px;color:var(--muted)}
 
 /* Philosophy */
@@ -124,7 +118,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offse
 .foot p{margin:0;font-size:16px;line-height:26px;color:var(--muted)}
 .foot p.small{font-size:15px;line-height:24px}
 
-@media (prefers-reduced-motion: reduce){.motion-btn,.more span,.close-link .t span,.nav a{transition:none}}
+@media (prefers-reduced-motion: reduce){.more span,.close-link .t span,.nav a{transition:none}}
 
 @media (max-width: 1100px){
   .row-a,.row-b,.row-c{grid-template-columns:minmax(0,1fr);row-gap:72px}
@@ -133,7 +127,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offse
 @media (max-width: 980px){
   .hero{height:auto}
   .hero-in{position:relative;left:auto;width:100%;max-width:520px;height:auto;aspect-ratio:390 / 760;margin:0 auto}
-  .motion-btn{right:12px;bottom:12px}
   .who,.phil{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width: 760px){

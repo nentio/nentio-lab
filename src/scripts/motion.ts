@@ -40,10 +40,7 @@ export function bindMotionButtons(root: ParentNode = document): void {
   const sync = () => {
     const on = motion.on;
     for (const b of buttons) {
-      const label = b.querySelector<HTMLElement>('[data-motion-label]') ?? b;
-      label.textContent = on ? 'Pause motion' : 'Play motion';
-      const icon = b.querySelector<HTMLElement>('.mi');
-      if (icon) icon.className = 'mi ' + (on ? 'pause' : 'play');
+      b.textContent = on ? 'Pause motion' : 'Play motion';
     }
   };
   for (const b of buttons) b.addEventListener('click', () => motion.toggle());
