@@ -1,11 +1,34 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Arc from '../components/Arc.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Further from '../components/sections/Further.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
+import WhatWeDo from '../components/sections/WhatWeDo.astro';
+import WhoWeAre from '../components/sections/WhoWeAre.astro';
 ---
 
 <Layout>
-	<Welcome />
+  <div class="th-night sec" style="position: relative">
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <Hero />
+      <Arc theme="th-night" to="#EEECE7" />
+      <WhoWeAre />
+      <Arc theme="th-day" to="#151923" />
+      <WhatWeDo />
+      <Arc theme="th-night" to="#303C54" />
+      <Philosophy />
+      <Arc theme="th-ocean" to="#151923" />
+      <Further />
+    </main>
+    <Footer />
+  </div>
 </Layout>
+
+<script>
+  import '../scripts/home';
+</script>

@@ -1,0 +1,18 @@
+---
+/** Curved horizon between two sections: drawn on the upper section's ground in the lower section's colour. */
+interface Props {
+  theme: 'th-night' | 'th-day' | 'th-ocean';
+  to: string;
+}
+const { theme, to } = Astro.props;
+const line = { fill: 'none', stroke: to, 'stroke-width': 1, 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' } as const;
+---
+
+<div class:list={[theme, 'sec', 'tx']} aria-hidden="true">
+  <svg viewBox="0 0 1440 88" preserveAspectRatio="none">
+    <path d="M0 78 A 7218 7218 0 0 1 1440 78" {...line}></path>
+    <path d="M0 64 A 7218 7218 0 0 1 1440 64" {...line} stroke-dasharray="1 7"></path>
+    <path d="M0 46 A 7218 7218 0 0 1 1440 46" {...line} stroke-dasharray="1 12"></path>
+    <path d="M0 88 A 7218 7218 0 0 1 1440 88 Z" fill={to}></path>
+  </svg>
+</div>

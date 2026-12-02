@@ -1,0 +1,33 @@
+---
+/** An animated canvas illustration. Behaviour lives in src/scripts/figures/<kind>.ts. */
+interface Control {
+  action: string;
+  label: string;
+  pressed?: boolean;
+}
+interface Props {
+  kind: 'waves' | 'lorenz' | 'search' | 'parse' | 'invariant';
+  label: string;
+  /** CSS aspect-ratio of the drawing, e.g. "800 / 480". */
+  aspect: string;
+  delay?: number;
+  controls?: Control[];
+}
+const { kind, label, aspect, delay = 0, controls = [] } = Astro.props;
+---
+
+<div class="fig" data-fig={kind} data-delay={delay}>
+  <canvas role="img" aria-label={label} style={`aspect-ratio: ${aspect}`}></canvas>
+  {
+    controls.length > 0 && (
+      <div class="fig-ctls">
+        {controls.map((c) => (
+          <button type="button" class="ctl" data-action={c.action} aria-pressed={c.pressed === undefined ? undefined : String(c.pressed)}>
+            {c.label}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <slot />
+</div>

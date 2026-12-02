@@ -1,0 +1,28 @@
+---
+import { nav } from '../../data/site';
+---
+
+<section class="th-night sec" aria-labelledby="h-next">
+  <div class="wrap stack" style="padding-top: 72px; padding-bottom: 56px; gap: 40px">
+    <div class="stack" style="gap: 16px">
+      <p class="kick"><span>04</span>Further</p>
+      <h2 id="h-next" class="t-title">Where to go from here</h2>
+    </div>
+    <nav aria-labelledby="h-next">
+      <ul class="close-grid">
+        {
+          nav.map((item) => (
+            <li>
+              <a class="close-link" href={item.href}>
+                <span class="t">
+                  {item.label} <span aria-hidden="true">→</span>
+                </span>
+                <span class="d">{item.blurb}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</section>
