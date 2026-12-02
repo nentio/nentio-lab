@@ -116,7 +116,7 @@ impl Waves {
         self.profile_alpha = 1.0;
     }
 
-    /// Stops the waves at once, for when all motion is paused.
+    /// Stops the waves at once, for when motion is reduced.
     pub fn stop(&mut self) {
         self.target = 0.0;
         self.speed = 0.0;

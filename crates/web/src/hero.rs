@@ -246,7 +246,7 @@ impl Hero {
         };
         let since_entry = self.entrance_start.map(|t0| (now - t0) / 1000.0);
         // The entrance runs on the page clock from load, whether or not frames are drawn
-        // yet; pausing motion settles it.
+        // yet; reduced motion settles it.
         if !motion.enabled() || since_entry.is_some_and(|t| t > ENTRANCE_SECONDS) {
             self.entrance_start = None;
         }
