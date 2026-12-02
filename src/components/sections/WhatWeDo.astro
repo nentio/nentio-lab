@@ -68,7 +68,7 @@ const rows = [
 
 <section class="th-night sec" aria-labelledby="h-what">
   <div class="wrap pad stack" style="gap: 96px">
-    <div class="stack" style="gap: 20px; max-width: 1080px">
+    <div class="stack" data-t="intro" style="gap: 20px; max-width: 1080px">
       <p class="kick"><span>02</span>What we do</p>
       <h2 id="h-what" class="big">
         We pursue knowledge through research, explore possibilities through experimentation, and give ideas tangible form through engineering.
@@ -76,7 +76,7 @@ const rows = [
     </div>
     {
       rows.map((row) => (
-        <div class={row.cls}>
+        <div class={row.cls} data-t={row.cls}>
           {row.items.map((a) => (
             <article class="plate" aria-labelledby={a.id}>
               <figure class="stack" style="gap: 14px">
@@ -97,7 +97,7 @@ const rows = [
         </div>
       ))
     }
-    <div class="row-c">
+    <div class="row-c" data-t="row-c">
       <div class="stack" style="gap: 12px; max-width: 480px">
         <h3 class="h3">And what comes next</h3>
         <p class="t-body-lg muted">

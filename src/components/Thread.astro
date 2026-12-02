@@ -1,0 +1,30 @@
+---
+/**
+ * The single line that runs the length of the page, drawn as far as the reader has travelled.
+ * One path per ground, each clipped to its ground, so the line is warm on night and twilight
+ * and rust on daylight. Its route and clips are set by src/scripts/choreography.ts.
+ */
+const grounds = [
+  { g: 'night', stroke: '#E4B8A4' },
+  { g: 'day', stroke: '#8E4E36' },
+  { g: 'ocean', stroke: '#E4B8A4' },
+] as const;
+---
+
+<svg class="thread" aria-hidden="true">
+  <defs>
+    {
+      grounds.map(({ g }) => (
+        <clipPath id={`th-c-${g}`}>
+          <path class="thc" data-g={g} d="M0 0" clip-rule={g === 'night' ? 'evenodd' : undefined} />
+        </clipPath>
+      ))
+    }
+  </defs>
+  {
+    grounds.map(({ g, stroke }) => (
+      <path class="th-p" clip-path={`url(#th-c-${g})`} d="M0 0" fill="none" stroke={stroke} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    ))
+  }
+  <rect class="th-tip" x="-40" y="-40" width="7" height="7" fill="#E4B8A4"></rect>
+</svg>

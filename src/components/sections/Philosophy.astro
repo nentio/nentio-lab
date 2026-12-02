@@ -2,11 +2,11 @@
 import Figure from '../Figure.astro';
 ---
 
-<section class="th-ocean sec" aria-labelledby="h-phil">
+<section class="th-ocean sec" data-g="ocean" aria-labelledby="h-phil">
   <div class="wrap pad stack" style="gap: 56px">
     <p id="h-phil" class="kick"><span>03</span>Philosophy</p>
-    <div class="phil">
-      <div class="stack" style="gap: 36px">
+    <div class="phil" data-t="phil">
+      <div class="stack" data-t="phil-l" style="gap: 36px">
         <blockquote class="quote">The only inevitable truth about humanity is that humanity’s truth will change inevitably.</blockquote>
         <div class="stack" style="gap: 18px; max-width: 600px">
           <p class="t-body-lg">
@@ -17,7 +17,7 @@ import Figure from '../Figure.astro';
           <a href="#" class="more">Read our philosophy <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <figure class="stack" style="gap: 14px; max-width: 460px; width: 100%">
+      <figure class="stack" data-t="phil-f" style="gap: 14px; max-width: 460px; width: 100%">
         <Figure
           kind="invariant"
           aspect="1 / 1"
