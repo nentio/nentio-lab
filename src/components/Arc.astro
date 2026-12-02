@@ -1,18 +1,31 @@
 ---
-/** Curved horizon between two sections: drawn on the upper section's ground in the lower section's colour. */
+/**
+ * Curved horizon between two grounds, drawn on the upper ground in the lower ground's colour.
+ * Rendered at rest; the scroll choreography curves it while ahead and flattens it on arrival.
+ * `dawn` lays it over the end of the opening instead of below it, so the day rises into the opening.
+ */
+import { HZ_H, HZ_REST, HZ_W, horizon } from '../scripts/geometry';
+
+const GROUNDS = { day: '#EEECE7', night: '#151923', ocean: '#303C54' } as const;
+
 interface Props {
   theme: 'th-night' | 'th-day' | 'th-ocean';
-  to: string;
+  to: keyof typeof GROUNDS;
+  dawn?: boolean;
 }
-const { theme, to } = Astro.props;
-const line = { fill: 'none', stroke: to, 'stroke-width': 1, 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' } as const;
+const { theme, to, dawn = false } = Astro.props;
+const color = GROUNDS[to];
+const rest = horizon(HZ_REST);
+const dash = [undefined, '1 7', '1 12'];
 ---
 
-<div class:list={[theme, 'sec', 'tx']} aria-hidden="true">
-  <svg viewBox="0 0 1440 88" preserveAspectRatio="none">
-    <path d="M0 78 A 7218 7218 0 0 1 1440 78" {...line}></path>
-    <path d="M0 64 A 7218 7218 0 0 1 1440 64" {...line} stroke-dasharray="1 7"></path>
-    <path d="M0 46 A 7218 7218 0 0 1 1440 46" {...line} stroke-dasharray="1 12"></path>
-    <path d="M0 88 A 7218 7218 0 0 1 1440 88 Z" fill={to}></path>
+<div class:list={[theme, 'sec', 'tx', { 'tx-dawn': dawn }]} data-tx={to} aria-hidden="true">
+  <svg viewBox={`0 0 ${HZ_W} ${HZ_H}`} preserveAspectRatio="none">
+    {
+      rest.edges.map((d, i) => (
+        <path class="tx-e" d={d} fill="none" stroke={color} stroke-width="1" stroke-linecap="round" vector-effect="non-scaling-stroke" stroke-dasharray={dash[i]} />
+      ))
+    }
+    <path class="tx-d" d={rest.dome} fill={color}></path>
   </svg>
 </div>

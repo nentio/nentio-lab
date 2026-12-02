@@ -1,3 +1,4 @@
+import { Choreography } from './choreography';
 import type { Figure } from './figure';
 import { FlowHeroFigure } from './figures/flow-hero';
 import { InvariantFigure } from './figures/invariant';
@@ -48,5 +49,17 @@ function bindMenu(): void {
   });
 }
 
+/** Mounted after the figures, so on each scroll frame they read the layout before it writes. */
+function mountChoreography(): void {
+  const root = document.querySelector<HTMLElement>('[data-scroll-root]');
+  if (!root) return;
+  try {
+    new Choreography(root).mount();
+  } catch (err) {
+    console.error('Scroll choreography failed to start', err);
+  }
+}
+
 bindMenu();
 mountFigures();
+mountChoreography();

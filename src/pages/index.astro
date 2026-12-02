@@ -11,18 +11,18 @@ import WhoWeAre from '../components/sections/WhoWeAre.astro';
 ---
 
 <Layout>
-  <div class="th-night sec" style="position: relative">
+  <div class="th-night sec page" data-scroll-root>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main">
       <Hero />
-      <Arc theme="th-night" to="#EEECE7" />
+      <Arc theme="th-night" to="day" dawn />
       <WhoWeAre />
-      <Arc theme="th-day" to="#151923" />
+      <Arc theme="th-day" to="night" />
       <WhatWeDo />
-      <Arc theme="th-night" to="#303C54" />
+      <Arc theme="th-night" to="ocean" />
       <Philosophy />
-      <Arc theme="th-ocean" to="#151923" />
+      <Arc theme="th-ocean" to="night" />
       <Further />
     </main>
     <Footer />

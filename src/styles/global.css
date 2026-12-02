@@ -29,6 +29,7 @@ a:hover{color:var(--ink);text-decoration-color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 
 /* Layout */
+.page{position:relative}
 .sec{background:var(--ground);color:var(--ink)}
 .wrap{max-width:1440px;margin:0 auto;padding:0 64px}
 .pad{padding-top:96px;padding-bottom:128px}
@@ -67,8 +68,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offse
 .flow .vis span{position:absolute;left:0;top:0;white-space:pre;will-change:transform}
 .flow .br-m{display:none}
 
-/* Section transitions */
-.tx svg{display:block;width:100%;height:88px}
+/* Horizons between grounds; the first rises into the opening */
+.tx{position:relative}
+.tx svg{display:block;width:100%;height:104px;overflow:visible}
+.tx-dawn{margin-top:-104px;z-index:2;background:transparent}
 
 /* Content */
 .cap{font-family:'Public Sans',system-ui,sans-serif;font-size:15px;line-height:24px;color:var(--muted);max-width:760px}
@@ -142,5 +145,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offse
   .tp-m{display:block}
   .close-grid{grid-template-columns:minmax(0,1fr)}
   .close-link .t{font-size:26px;line-height:34px}
-  .tx svg{height:56px}
+  .tx svg{height:60px}
+  .tx-dawn{margin-top:-60px}
 }

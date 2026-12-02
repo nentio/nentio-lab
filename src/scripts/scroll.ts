@@ -33,3 +33,9 @@ export function onScrollFrame(fn: Listener): () => void {
 export const canScroll = (): boolean => document.documentElement.scrollHeight > window.innerHeight + 4;
 
 export const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));
+
+/** Smoothstep on [0, 1]. */
+export const ease = (x: number): number => {
+  const t = clamp01(x);
+  return t * t * (3 - 2 * t);
+};
