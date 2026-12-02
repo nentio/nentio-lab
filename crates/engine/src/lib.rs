@@ -11,8 +11,14 @@
 )]
 
 pub mod flow;
+pub mod illustration;
+pub mod invariant;
+pub mod lorenz;
 pub mod math;
 pub mod motion;
+pub mod parse;
 pub mod rng;
 pub mod scene;
+pub mod search;
 pub mod statement;
+pub mod waves;
