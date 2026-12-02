@@ -11,7 +11,14 @@ let bound = false;
 
 const run = () => {
   raf = 0;
-  listeners.forEach((fn) => fn());
+  // One failing subscriber must not stop the others (or the page's other scroll-linked drawings).
+  listeners.forEach((fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.error(err);
+    }
+  });
 };
 
 /** Ask for a scroll frame, e.g. after layout or motion preference changes. */
