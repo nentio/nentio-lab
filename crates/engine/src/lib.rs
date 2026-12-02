@@ -21,4 +21,5 @@ pub mod rng;
 pub mod scene;
 pub mod search;
 pub mod statement;
+pub mod thread;
 pub mod waves;
