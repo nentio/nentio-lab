@@ -130,6 +130,7 @@ export class Choreography {
     this.heroIn = root.querySelector<HTMLElement>('.hero-in');
     const hero = this.part('hero'), foot = this.part('foot');
     this.table = null;
+    root.toggleAttribute('data-thread', false);
     if (!hero || !foot || !this.paths.length) return;
     this.heroBottom = hero.b;
 
@@ -229,6 +230,7 @@ export class Choreography {
       for (let i = i0; i <= N; i++) ys[i] = Math.max(ys[i - 1] ?? base, base + (ls[i]! - footL) * kf);
     }
     this.table = { y: ys, l: ls };
+    root.toggleAttribute('data-thread', true);
 
     this.meeting = tpEl
       ? {
