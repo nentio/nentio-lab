@@ -5,7 +5,7 @@
 //! outside of a circle of radius `R₀` in the ζ-plane onto the outside of that ellipse, so
 //! the flow is the classical potential flow past a circle, carried over by the map:
 //!
-//! * uniform flow at a small, slowly turning angle α: `ψ = Im(e^{-iα} (ζ − R₀²/ζ))`;
+//! * uniform flow at a small, slowly turning angle α: `ψ = Im(e^{-iα} ζ + e^{iα} R₀²/ζ)`;
 //! * each vortex of strength Γ at ζᵥ, with its image at `R₀²/ζ̄ᵥ` so the body stays a
 //!   streamline: `Γ/2 · ln(|ζ − ζᵥ|² / |ζ − R₀²/ζ̄ᵥ|²)`.
 //!
