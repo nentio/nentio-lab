@@ -85,7 +85,9 @@ impl Illustration {
     /// applies to this illustration.
     pub fn act(&mut self, action: Action, animate: bool) -> bool {
         match (self, action) {
-            (Self::Waves(w), Action::Play) => w.toggle_playing(),
+            // Waves only play while motion is allowed; otherwise they stay complete and still.
+            (Self::Waves(w), Action::Play) if animate => w.toggle_playing(),
+            (Self::Waves(w), Action::Play) => w.complete(),
             (Self::Waves(w), Action::Cancellation) => w.toggle_cancellation(),
             (Self::Lorenz(l), Action::Again) => l.run_again(animate),
             (Self::Search(s), Action::Again) => s.search_again(animate),
@@ -165,6 +167,17 @@ mod tests {
             Some(true)
         );
         assert_eq!(lorenz.as_ref().map(Illustration::is_running), Some(true));
+    }
+
+    #[test]
+    fn the_waves_stay_still_when_motion_is_off() {
+        let Some(mut waves) = Illustration::parse("waves") else {
+            panic!("waves");
+        };
+        assert!(waves.act(Action::Play, false));
+        assert!(!waves.is_on(Action::Play) && !waves.is_running());
+        assert!(waves.act(Action::Play, true));
+        assert!(waves.is_on(Action::Play) && waves.is_running());
     }
 
     #[test]
