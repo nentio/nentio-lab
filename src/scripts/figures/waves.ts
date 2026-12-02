@@ -46,6 +46,12 @@ export class WavesFigure extends Figure {
   }
 
   applyP(p: number): void {
+    // The scroll takes over from any playback that started while it could not scrub.
+    if (this.target > 0 || this.v > 0) {
+      this.setPlaying(false);
+      this.autoEnd = 0;
+      this.v = 0;
+    }
     this.reach = 598 * cl(p / 0.7);
     this.ph = (0.35 + p * 2.2) % 1;
     this.profA = cl((p - 0.62) / 0.2);
