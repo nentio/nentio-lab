@@ -27,3 +27,7 @@ pnpm-debug.log*
 
 # generated WebAssembly bindings
 src/generated/
+
+# browser test output
+/test-results/
+/playwright-report/
