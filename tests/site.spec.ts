@@ -28,6 +28,19 @@ test.describe('with the runtime', () => {
     expect(found).toEqual([]);
   });
 
+  test('the statement rises into place when the page opens', async ({ page }) => {
+    await page.goto('/');
+    const rising = () =>
+      page
+        .locator('[data-statement-letters] span')
+        .evaluateAll((letters) =>
+          letters.some((l) => Number(getComputedStyle(l).opacity) < 0.95),
+        );
+    // The entrance takes 4.5 seconds; early on, letters are still arriving.
+    expect(await rising()).toBe(true);
+    await expect.poll(rising, { timeout: 8000 }).toBe(false);
+  });
+
   test('pausing motion stops the opening, and playing resumes it', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator(motionButton)).toHaveText(/Pause motion/);

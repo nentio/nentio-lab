@@ -124,7 +124,7 @@ impl Hero {
             self.needs_draw = false;
             self.flow.draw(&mut self.scene);
             self.surface.render(&self.scene);
-            self.draw_letters(now, wants, motion);
+            self.draw_letters(now, motion);
         }
         wants
     }
@@ -237,7 +237,7 @@ impl Hero {
         show
     }
 
-    fn draw_letters(&mut self, now: f64, wants: bool, motion: Motion) {
+    fn draw_letters(&mut self, now: f64, motion: Motion) {
         if !self.update_layers(motion.enabled()) {
             return;
         }
@@ -245,7 +245,9 @@ impl Hero {
             return;
         };
         let since_entry = self.entrance_start.map(|t0| (now - t0) / 1000.0);
-        if !wants || since_entry.is_some_and(|t| t > ENTRANCE_SECONDS) {
+        // The entrance runs on the page clock from load, whether or not frames are drawn
+        // yet; pausing motion settles it.
+        if !motion.enabled() || since_entry.is_some_and(|t| t > ENTRANCE_SECONDS) {
             self.entrance_start = None;
         }
         layout.styles(
