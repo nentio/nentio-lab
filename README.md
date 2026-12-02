@@ -26,9 +26,8 @@ scroll choreography); it is the reference for layout, type, content and motion.
 - Work stops for anything off screen (`IntersectionObserver`) and for a hidden tab.
   Canvases follow their CSS size and the device pixel ratio (capped at 2) through
   `ResizeObserver`.
-- Motion follows `prefers-reduced-motion`, and the "Pause motion" buttons override it for the
-  visit. Paused, with reduced motion, or on a page that cannot scroll, everything is shown
-  complete and still, as the design specifies.
+- Motion follows `prefers-reduced-motion`. With reduced motion, or on a page that cannot
+  scroll, everything is shown complete and still, as the design specifies.
 - If the runtime fails to load, or a part of it fails to start, it says so in the console
   and the page stays as it is.
 

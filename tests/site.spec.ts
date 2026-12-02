@@ -16,21 +16,21 @@ function snapshot(page: Page, selector: string): Promise<string> {
 }
 
 const hero = '[data-hero-canvas]';
-const motionButton = '.motion-btn';
+/** Visible once the runtime has started. */
+const controls = '[data-illustration] .controls';
 
 test.describe('with the runtime', () => {
   test('starts without problems and reveals its controls', async ({ page }) => {
     const found = problems(page);
     await page.goto('/');
-    await expect(page.locator(motionButton)).toBeVisible();
-    await expect(page.locator('[data-illustration] .controls').first()).toBeVisible();
+    await expect(page.locator(controls).first()).toBeVisible();
     await expect(page.locator('[data-thread-path]').first()).toHaveAttribute('pathLength', /^\d/);
     expect(found).toEqual([]);
   });
 
   test('the statement rises into place when the page opens', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator(motionButton)).toBeVisible();
+    await expect(page.locator(controls).first()).toBeVisible();
     const rising = () =>
       page
         .locator('[data-statement-letters] span')
@@ -42,22 +42,21 @@ test.describe('with the runtime', () => {
     await expect.poll(rising, { timeout: 8000 }).toBe(false);
   });
 
-  test('pausing motion stops the opening, and playing resumes it', async ({ page }) => {
+  test('asking for reduced motion stops the opening, and allowing it resumes', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator(motionButton)).toHaveText(/Pause motion/);
+    await expect(page.locator(controls).first()).toBeVisible();
     const first = await snapshot(page, hero);
     await expect.poll(() => snapshot(page, hero)).not.toBe(first);
 
-    await page.locator(motionButton).click();
-    await expect(page.locator(motionButton)).toHaveText(/Play motion/);
-    await expect(page.locator(motionButton)).toHaveAttribute('data-state', 'off');
-    const paused = await snapshot(page, hero);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    // The change takes effect on the next frame.
+    await page.waitForTimeout(100);
+    const still = await snapshot(page, hero);
     await page.waitForTimeout(300);
-    expect(await snapshot(page, hero)).toBe(paused);
+    expect(await snapshot(page, hero)).toBe(still);
 
-    await page.locator(motionButton).click();
-    await expect(page.locator(motionButton)).toHaveText(/Pause motion/);
-    await expect.poll(() => snapshot(page, hero)).not.toBe(paused);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect.poll(() => snapshot(page, hero)).not.toBe(still);
   });
 
   test('a toggle reports its state', async ({ page }) => {
@@ -84,22 +83,6 @@ test.describe('with the runtime', () => {
     expect(found).toEqual([]);
   });
 
-  test('while motion is paused, controls show their result at once', async ({ page }) => {
-    await page.goto('/');
-    await page.locator(motionButton).click();
-    await expect(page.locator(motionButton)).toHaveText(/Play motion/);
-    for (const name of ['lorenz', 'waves']) {
-      const figure = page.locator(`[data-illustration="${name}"]`);
-      await figure.scrollIntoViewIfNeeded();
-      await figure.locator('[data-action="again"], [data-action="play"]').click();
-      const canvas = `[data-illustration="${name}"] canvas`;
-      await page.waitForTimeout(100);
-      const shown = await snapshot(page, canvas);
-      await page.waitForTimeout(400);
-      expect(await snapshot(page, canvas), name).toBe(shown);
-    }
-  });
-
   test('the thread is drawn as the page scrolls', async ({ page }) => {
     await page.goto('/');
     const path = page.locator('[data-thread-path]').first();
@@ -116,7 +99,7 @@ test.describe('with reduced motion', () => {
 
   test('everything is shown complete and still', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator(motionButton)).toHaveText(/Play motion/);
+    await expect(page.locator(controls).first()).toBeVisible();
     await expect(page.locator('[data-thread-path]').first()).toHaveAttribute(
       'stroke-dashoffset',
       '0.0',
@@ -124,6 +107,21 @@ test.describe('with reduced motion', () => {
     const still = await snapshot(page, hero);
     await page.waitForTimeout(300);
     expect(await snapshot(page, hero)).toBe(still);
+  });
+
+  test('controls show their result at once', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator(controls).first()).toBeVisible();
+    for (const name of ['lorenz', 'waves']) {
+      const figure = page.locator(`[data-illustration="${name}"]`);
+      await figure.scrollIntoViewIfNeeded();
+      await figure.locator('[data-action="again"], [data-action="play"]').click();
+      const canvas = `[data-illustration="${name}"] canvas`;
+      await page.waitForTimeout(100);
+      const shown = await snapshot(page, canvas);
+      await page.waitForTimeout(400);
+      expect(await snapshot(page, canvas), name).toBe(shown);
+    }
   });
 });
 
