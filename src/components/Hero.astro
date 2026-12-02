@@ -1,0 +1,40 @@
+---
+const statement = 'To fight for all beauty of this world.';
+// One animated twin per visible glyph; the flow script positions them over the real text.
+const glyphs = statement.split('').filter((ch) => ch !== ' ');
+---
+
+<section class="hero" aria-labelledby="h-purpose">
+  <div class="hero-in">
+    <div class="flow" data-fig="flow">
+      <canvas aria-hidden="true"></canvas>
+      <h1 id="h-purpose"><span data-base>To fight<br data-br="m" /> for all<br data-br="d" /> beauty<br data-br="m" /> of this world.</span><span class="vis" data-vis aria-hidden="true">{glyphs.map((ch) => <span>{ch}</span>)}</span></h1>
+    </div>
+  </div>
+  <button type="button" class="motion-btn" data-motion-toggle>
+    <span class="mi pause" aria-hidden="true"></span><span data-motion-label>Pause motion</span>
+  </button>
+</section>
+
+<style>
+  /* Line breaks before the script measures: desktop keeps two lines, phone four. */
+  [data-br='m'] {
+    display: none;
+  }
+  @media (max-width: 980px) {
+    .flow h1 {
+      left: 15.4%;
+      top: 30.6%;
+      width: 69.2%;
+      font-size: 40px;
+      line-height: 44px;
+      letter-spacing: -0.01em;
+    }
+    [data-br='m'] {
+      display: inline;
+    }
+    [data-br='d'] {
+      display: none;
+    }
+  }
+</style>

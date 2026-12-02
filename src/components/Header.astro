@@ -1,0 +1,25 @@
+---
+import Brand from './Brand.astro';
+import { nav, site } from '../data/site';
+---
+
+<nav id="menu" class="menu th-night" aria-label="Main" hidden>
+  <div class="menu-top">
+    <Brand />
+    <button type="button" class="menu-btn" data-menu-close aria-controls="menu">Close</button>
+  </div>
+  <ul>
+    {nav.map((item) => <li><a class="big-link" href={item.href}>{item.label}</a></li>)}
+  </ul>
+  <p class="menu-foot">{site.contact}</p>
+</nav>
+
+<header class="wrap hdr">
+  <Brand />
+  <nav class="nav" aria-label="Main">
+    <ul>
+      {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+  <button type="button" class="menu-btn" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button>
+</header>

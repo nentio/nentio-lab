@@ -1,0 +1,38 @@
+---
+import Figure from '../Figure.astro';
+---
+
+<section class="th-ocean sec" aria-labelledby="h-phil">
+  <div class="wrap pad stack" style="gap: 56px">
+    <p id="h-phil" class="kick"><span>03</span>Philosophy</p>
+    <div class="phil">
+      <div class="stack" style="gap: 36px">
+        <blockquote class="quote">The only inevitable truth about humanity is that humanity’s truth will change inevitably.</blockquote>
+        <div class="stack" style="gap: 18px; max-width: 600px">
+          <p class="t-body-lg">
+            Order and chaos exist within one another, and cannot be separated. Absolute order leaves no room for creativity; uncontrolled
+            chaos leaves no room for intention. We work in the room between them, which we call latitude.
+          </p>
+          <p class="t-body-lg muted">Nentio is an idea that stays the same while its forms change — this website included.</p>
+          <a href="#" class="more">Read our philosophy <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="stack" style="gap: 14px; max-width: 460px; width: 100%">
+        <Figure
+          kind="invariant"
+          aspect="1 / 1"
+          label="Illustration: a closed curve changing shape continuously around a fixed point, with fainter traces of its earlier shapes; it never touches the point"
+        >
+          <p class="fig-readout">
+            <span>latitude <span data-readout style="color: var(--ink)">0.30</span> · changing</span>
+            <span>winding number <span style="color: var(--glow)">1</span> · never changes</span>
+          </p>
+        </Figure>
+        <figcaption class="cap">
+          <b>Illustration</b> A closed curve changing continuously around a fixed point. It never repeats and never touches the point, so it always goes around it exactly once.
+        </figcaption>
+        <button type="button" class="motion-inline" data-motion-toggle>Pause motion</button>
+      </figure>
+    </div>
+  </div>
+</section>
