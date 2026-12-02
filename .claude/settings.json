@@ -23,6 +23,18 @@
     ],
     "defaultMode": "auto"
   },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pnpm astro telemetry disable"
+          }
+        ]
+      }
+    ]
+  },
   "attribution": {
     "pr": "",
     "commit": ""
