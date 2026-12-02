@@ -1,14 +1,16 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
-}
+//! The platform-independent core of the Nentio Lab website: the mathematics, geometry,
+//! simulations and animation state behind its drawings. Nothing here depends on a
+//! browser; drawings are described as a [`scene::Scene`] that a renderer replays.
+#![forbid(unsafe_code)]
+#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+#![warn(
+    missing_debug_implementations,
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    clippy::cast_precision_loss
+)]
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
-}
+pub mod math;
+pub mod motion;
+pub mod rng;
+pub mod scene;
