@@ -41,6 +41,8 @@ pub struct Figure {
     scrubbed: bool,
     progress: Option<f64>,
     needs_draw: bool,
+    /// Elements that only work with the runtime, such as the controls.
+    runtime_only: Vec<HtmlElement>,
 }
 
 impl Figure {
@@ -77,11 +79,8 @@ impl Figure {
             scrubbed: false,
             progress: None,
             needs_draw: true,
+            runtime_only: find_all(container, "[data-runtime-only]")?,
         };
-        // Its controls work now, so they can be shown.
-        for hidden in find_all::<HtmlElement>(container, "[data-runtime-only]")? {
-            hidden.set_hidden(false);
-        }
         Ok(Some((figure, controls)))
     }
 
@@ -137,6 +136,13 @@ impl Figure {
         self.scrubbed = false;
         self.update_toggles();
         self.needs_draw = true;
+    }
+
+    /// Shows the controls, which are hidden until the runtime is running.
+    pub fn reveal_controls(&self) {
+        for element in &self.runtime_only {
+            element.set_hidden(false);
+        }
     }
 
     /// A control was pressed.

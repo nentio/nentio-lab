@@ -220,14 +220,6 @@ pub fn start() -> Result<()> {
         elements.extend(a.figures.iter().map(|f| f.canvas().clone().into()));
         elements.extend(a.philosophy.iter().map(|p| p.canvas().clone().into()));
         observed = elements;
-        // Pausing motion only means something if a moving part started.
-        if a.hero.is_some() || a.philosophy.is_some() || !a.figures.is_empty() {
-            for button in &a.motion_controls {
-                button.set_hidden(false);
-            }
-        }
-        a.update_motion_controls();
-        a.request_frame();
     }
 
     let w = weak.clone();
@@ -259,6 +251,7 @@ pub fn start() -> Result<()> {
         loaded
     });
 
+    let live = Rc::clone(&app);
     RUNTIME.with(|r| {
         *r.borrow_mut() = Some(Runtime {
             _app: app,
@@ -269,6 +262,10 @@ pub fn start() -> Result<()> {
             _visibility: visibility,
         });
     });
+    // Only now is everything registered, so only now do the controls work.
+    live.try_borrow_mut()
+        .map_err(|_| Error::Missing("app"))?
+        .go_live();
     Ok(())
 }
 
@@ -391,6 +388,21 @@ impl App {
             f.act(action, self.motion);
             self.request_frame();
         }
+    }
+
+    /// Shows the controls of every part that started, and draws the first frame.
+    fn go_live(&mut self) {
+        for f in &self.figures {
+            f.reveal_controls();
+        }
+        // Pausing motion only means something if a moving part started.
+        if self.hero.is_some() || self.philosophy.is_some() || !self.figures.is_empty() {
+            for button in &self.motion_controls {
+                button.set_hidden(false);
+            }
+        }
+        self.update_motion_controls();
+        self.request_frame();
     }
 
     fn update_motion_controls(&self) {
