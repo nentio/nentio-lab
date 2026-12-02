@@ -1,0 +1,158 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Collects console warnings and errors, and uncaught exceptions. */
+function problems(page: Page): string[] {
+  const found: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'warning' || m.type() === 'error') found.push(`${m.type()}: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => found.push(`exception: ${e.message}`));
+  return found;
+}
+
+/** A fingerprint of what a canvas shows. */
+function snapshot(page: Page, selector: string): Promise<string> {
+  return page.locator(selector).evaluate((c: HTMLCanvasElement) => c.toDataURL());
+}
+
+const hero = '[data-hero-canvas]';
+const motionButton = '.motion-btn';
+
+test.describe('with the runtime', () => {
+  test('starts without problems and reveals its controls', async ({ page }) => {
+    const found = problems(page);
+    await page.goto('/');
+    await expect(page.locator(motionButton)).toBeVisible();
+    await expect(page.locator('[data-illustration] .controls').first()).toBeVisible();
+    await expect(page.locator('[data-thread-path]').first()).toHaveAttribute('pathLength', /^\d/);
+    expect(found).toEqual([]);
+  });
+
+  test('the statement rises into place when the page opens', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator(motionButton)).toBeVisible();
+    const rising = () =>
+      page
+        .locator('[data-statement-letters] span')
+        .evaluateAll((letters) =>
+          letters.some((l) => Number(getComputedStyle(l).opacity) < 0.95),
+        );
+    // The entrance takes 4.5 seconds: letters arrive, then all have arrived.
+    await expect.poll(rising).toBe(true);
+    await expect.poll(rising, { timeout: 8000 }).toBe(false);
+  });
+
+  test('pausing motion stops the opening, and playing resumes it', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator(motionButton)).toHaveText(/Pause motion/);
+    const first = await snapshot(page, hero);
+    await expect.poll(() => snapshot(page, hero)).not.toBe(first);
+
+    await page.locator(motionButton).click();
+    await expect(page.locator(motionButton)).toHaveText(/Play motion/);
+    await expect(page.locator(motionButton)).toHaveAttribute('data-state', 'off');
+    const paused = await snapshot(page, hero);
+    await page.waitForTimeout(300);
+    expect(await snapshot(page, hero)).toBe(paused);
+
+    await page.locator(motionButton).click();
+    await expect(page.locator(motionButton)).toHaveText(/Pause motion/);
+    await expect.poll(() => snapshot(page, hero)).not.toBe(paused);
+  });
+
+  test('a toggle reports its state', async ({ page }) => {
+    await page.goto('/');
+    const cancel = page.locator('[data-illustration="waves"] [data-action="cancellation"]');
+    await expect(cancel).toHaveAttribute('aria-pressed', 'false');
+    await cancel.click();
+    await expect(cancel).toHaveAttribute('aria-pressed', 'true');
+    await expect(cancel).toHaveText('Hide where they cancel');
+  });
+
+  test('each illustration can run again', async ({ page }) => {
+    const found = problems(page);
+    await page.goto('/');
+    for (const name of ['lorenz', 'search', 'parse']) {
+      const figure = page.locator(`[data-illustration="${name}"]`);
+      await figure.scrollIntoViewIfNeeded();
+      const before = await snapshot(page, `[data-illustration="${name}"] canvas`);
+      await figure.locator('[data-action="again"]').click();
+      await expect
+        .poll(() => snapshot(page, `[data-illustration="${name}"] canvas`))
+        .not.toBe(before);
+    }
+    expect(found).toEqual([]);
+  });
+
+  test('while motion is paused, controls show their result at once', async ({ page }) => {
+    await page.goto('/');
+    await page.locator(motionButton).click();
+    await expect(page.locator(motionButton)).toHaveText(/Play motion/);
+    for (const name of ['lorenz', 'waves']) {
+      const figure = page.locator(`[data-illustration="${name}"]`);
+      await figure.scrollIntoViewIfNeeded();
+      await figure.locator('[data-action="again"], [data-action="play"]').click();
+      const canvas = `[data-illustration="${name}"] canvas`;
+      await page.waitForTimeout(100);
+      const shown = await snapshot(page, canvas);
+      await page.waitForTimeout(400);
+      expect(await snapshot(page, canvas), name).toBe(shown);
+    }
+  });
+
+  test('the thread is drawn as the page scrolls', async ({ page }) => {
+    await page.goto('/');
+    const path = page.locator('[data-thread-path]').first();
+    await expect(path).toHaveAttribute('pathLength', /^\d/);
+    const offset = async () => Number(await path.getAttribute('stroke-dashoffset'));
+    const atTop = await offset();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
+    await expect.poll(offset).toBeLessThan(atTop);
+  });
+});
+
+test.describe('with reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('everything is shown complete and still', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator(motionButton)).toHaveText(/Play motion/);
+    await expect(page.locator('[data-thread-path]').first()).toHaveAttribute(
+      'stroke-dashoffset',
+      '0.0',
+    );
+    const still = await snapshot(page, hero);
+    await page.waitForTimeout(300);
+    expect(await snapshot(page, hero)).toBe(still);
+  });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the page is complete and readable', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
+      'To fight for all beauty of this world.',
+    );
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(4);
+    await expect(page.locator('[data-runtime-only]').first()).toBeHidden();
+  });
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('the menu opens and closes from the keyboard', async ({ page }) => {
+    await page.goto('/');
+    const open = page.locator('.hdr .menu-btn');
+    await expect(open).toBeVisible();
+    await open.focus();
+    await page.keyboard.press('Enter');
+    const menu = page.locator('#menu');
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Research' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+  });
+});

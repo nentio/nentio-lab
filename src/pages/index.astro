@@ -1,11 +1,271 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Disciplines from '../components/Disciplines.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Horizon from '../components/Horizon.astro';
+import Illustration from '../components/Illustration.astro';
+import Lattice from '../components/Lattice.astro';
+import Thread from '../components/Thread.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const description =
+  'Nentio Lab is an independent, interdisciplinary research and engineering laboratory working across physics, computational science, artificial intelligence and software.';
+
+// Destinations are placeholders in the design: only the homepage exists so far.
+const further = [
+  { title: 'Research', text: 'What we study, and what we find.' },
+  { title: 'Projects', text: 'What we have made from it.' },
+  { title: 'Philosophy', text: 'The ideas behind the laboratory, in full.' },
+  { title: 'About', text: 'Who we are, and how to reach us.' },
+];
 ---
+<Base title="Nentio Lab" description={description}>
+  <div class="cq">
+    <div class="page th-night sec" data-page>
+      <a class="skip" href="#main">Skip to content</a>
+      <Header />
 
-<Layout>
-	<Welcome />
-</Layout>
+      <main id="main">
+        <Hero />
+
+        <Horizon from="night" to="day" dawn />
+        <section class="th-day sec who-sec" aria-labelledby="h-who">
+          <div class="wrap pad stack">
+            <div class="who" data-t="who-grid">
+              <div class="who-l stack" data-t="who-l">
+                <p class="kick"><span>01</span>Who we are</p>
+                <h2 id="h-who" class="big">Many disciplines, one reason.</h2>
+              </div>
+              <div class="who-r stack" data-t="who-r">
+                <p class="t-body-lg">
+                  Nentio Lab is an independent, interdisciplinary research and engineering
+                  laboratory. We study and build across physics, computational science,
+                  artificial intelligence and software — and we expect that list to change.
+                  These disciplines are how we work, not what defines us.
+                </p>
+                <p class="t-body-lg">
+                  What holds us together is a reason. The world is full of beautiful and good
+                  things, many of them ordinary, some small enough to overlook. We think they
+                  are worth standing for, and we stand for them the way we know how: by looking
+                  closely, staying curious, and making things with care.
+                </p>
+                <p class="t-voice">Gentle in how we work. Determined about why.</p>
+              </div>
+            </div>
+            <figure class="who-f stack" data-t="who-f">
+              <Disciplines />
+              <figcaption>
+                <ul class="legend">
+                  <li>
+                    <svg aria-hidden="true" width="32" height="12" viewBox="0 0 32 12"><path d="M0 6 Q4 0 8 6 T16 6 T24 6 T32 6" class="s-ink" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <span class="t-body">Physics</span>
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" width="32" height="12" viewBox="0 0 32 12"><path d="M0 4h4v4h-4zM9 4h4v4h-4zM18 4h4v4h-4zM27 4h4v4h-4z" class="f-mist"></path></svg>
+                    <span class="t-body">Computation</span>
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" width="32" height="12" viewBox="0 0 32 12"><path d="M0 9 L32 5 M14 7 L22 0" class="s-twi" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <span class="t-body">Intelligence</span>
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" width="32" height="12" viewBox="0 0 32 12"><path d="M0 10 H12 V2 H32" class="s-dusk" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="round"></path></svg>
+                    <span class="t-body">Engineering</span>
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" width="32" height="12" viewBox="0 0 32 12"><circle cx="16" cy="6" r="4" class="f-glow"></circle><circle cx="16" cy="6" r="6" class="s-glow" stroke-width="1"></circle></svg>
+                    <span class="t-body">One reason</span>
+                  </li>
+                </ul>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <Horizon from="day" to="night" />
+        <section class="th-night sec what-sec" aria-labelledby="h-what">
+          <div class="wrap pad stack">
+            <div class="intro stack" data-t="intro">
+              <p class="kick"><span>02</span>What we do</p>
+              <h2 id="h-what" class="big">
+                We pursue knowledge through research, explore possibilities through
+                experimentation, and give ideas tangible form through engineering.
+              </h2>
+            </div>
+
+            <div class="row-a" data-t="row">
+              <article class="plate" aria-labelledby="pl-sci">
+                <Illustration
+                  name="waves"
+                  label="Illustration: circular waves spreading from two sources; where they overlap they reinforce or cancel, and a screen on the right records bright and dark bands"
+                  controls={[
+                    { action: 'play', label: 'Play the waves', on: 'Pause the waves' },
+                    { action: 'cancellation', label: 'Show where they cancel', on: 'Hide where they cancel', pressed: false },
+                  ]}
+                >
+                  Waves from two sources travel outward; where they meet they reinforce or
+                  cancel. The bands on the screen stay still while the waves move.
+                </Illustration>
+                <div class="plate-text stack">
+                  <h3 id="pl-sci" class="h3">Scientific research</h3>
+                  <p class="t-body-lg muted">
+                    Investigating physical phenomena, scientific principles and the nature of
+                    complex systems.
+                  </p>
+                  <a href="#" class="more" aria-label="Explore this area: scientific research">Explore this area <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <article class="plate" aria-labelledby="pl-sim">
+                <Illustration
+                  name="lorenz"
+                  label="Illustration: the Lorenz system traced step by step, looping around two centres; a fainter earlier run started a tiny distance away"
+                  controls={[{ action: 'again', label: 'Run again from a nearby start' }]}
+                >
+                  The Lorenz system, integrated step by step. Each new run starts 0.001 away
+                  from the last: the paths soon part; the shape remains.
+                </Illustration>
+                <div class="plate-text stack">
+                  <h3 id="pl-sim" class="h3">Computational science and simulation</h3>
+                  <p class="t-body-lg muted">
+                    Building computational models, simulations and scientific tools to explore
+                    and understand complex phenomena.
+                  </p>
+                  <a href="#" class="more" aria-label="Explore this area: computational science and simulation">Explore this area <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </div>
+
+            <div class="row-b" data-t="row">
+              <article class="plate" aria-labelledby="pl-ai">
+                <Illustration
+                  name="search"
+                  label="Illustration: a search tree spreading from a start point around obstacles until one path reaches the goal"
+                  controls={[{ action: 'again', label: 'Search again' }]}
+                >
+                  A search spreading through a space of possibilities until one path reaches
+                  the goal. Each run uses a different random seed.
+                </Illustration>
+                <div class="plate-text stack">
+                  <h3 id="pl-ai" class="h3">Artificial intelligence</h3>
+                  <p class="t-body-lg muted">
+                    Exploring intelligence, autonomy, human–AI interaction and intelligent
+                    systems.
+                  </p>
+                  <a href="#" class="more" aria-label="Explore this area: artificial intelligence">Explore this area <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <article class="plate" aria-labelledby="pl-eng">
+                <Illustration
+                  name="parse"
+                  label="Illustration: the formula psi equals U times y times one minus R squared over r squared, decomposed into a tree, evaluated from the leaves up, and drawn as a small copy of the opening image"
+                  controls={[{ action: 'again', label: 'Parse again' }]}
+                >
+                  The formula behind the opening image: decomposed into a tree, evaluated from
+                  the leaves up, and drawn.
+                </Illustration>
+                <div class="plate-text stack">
+                  <h3 id="pl-eng" class="h3">Software and systems engineering</h3>
+                  <p class="t-body-lg muted">
+                    Designing and developing software, tools, languages and computational
+                    systems.
+                  </p>
+                  <a href="#" class="more" aria-label="Explore this area: software and systems engineering">Explore this area <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </div>
+
+            <div class="row-c" data-t="row">
+              <div class="next-text stack">
+                <h3 class="h3">And what comes next</h3>
+                <p class="t-body-lg muted">
+                  These are the areas we work in today. They describe our activity, not our
+                  limits; others will join them as our questions lead elsewhere.
+                </p>
+              </div>
+              <Lattice />
+            </div>
+          </div>
+        </section>
+
+        <Horizon from="night" to="twilight" />
+        <section class="th-ocean sec phil-sec" aria-labelledby="h-phil">
+          <div class="wrap pad stack">
+            <h2 id="h-phil" class="kick"><span>03</span>Philosophy</h2>
+            <div class="phil" data-t="phil">
+              <div class="phil-l stack" data-t="phil-l">
+                <blockquote class="quote">
+                  The only inevitable truth about humanity is that humanity’s truth will change
+                  inevitably.
+                </blockquote>
+                <div class="phil-text stack">
+                  <p class="t-body-lg">
+                    Order and chaos exist within one another, and cannot be separated. Absolute
+                    order leaves no room for creativity; uncontrolled chaos leaves no room for
+                    intention. We work in the room between them, which we call latitude.
+                  </p>
+                  <p class="t-body-lg muted">
+                    Nentio is an idea that stays the same while its forms change — this website
+                    included.
+                  </p>
+                  <a href="#" class="more">Read our philosophy <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+              <figure class="phil-f stack" data-t="phil-f">
+                <div class="invariant stack" data-invariant>
+                  <canvas role="img" aria-label="Illustration: a closed curve changing shape continuously around a fixed point, with fainter traces of its earlier shapes; it never touches the point"></canvas>
+                  <p class="readout">
+                    <span>latitude <span class="value" data-latitude>0.30</span> · changing</span>
+                    <span>winding number <span class="fixed">1</span> · never changes</span>
+                  </p>
+                </div>
+                <figcaption class="cap">
+                  <b>Illustration</b> A closed curve changing continuously around a fixed point.
+                  It never repeats and never touches the point, so it always goes around it
+                  exactly once.
+                </figcaption>
+                <button type="button" class="motion-inline" data-motion-toggle data-state="on" data-on="Pause motion" data-off="Play motion" data-runtime-only hidden>Pause motion</button>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <Horizon from="twilight" to="night" />
+        <section class="th-night sec close-sec" data-t="close" aria-labelledby="h-next">
+          <div class="wrap stack">
+            <div class="close-head stack">
+              <p class="kick"><span>04</span>Further</p>
+              <h2 id="h-next" class="t-title">Where to go from here</h2>
+            </div>
+            <nav aria-labelledby="h-next">
+              <ul class="close-grid">
+                {
+                  further.map((f) => (
+                    <li>
+                      <a class="close-link" href="#">
+                        <span class="t">
+                          {f.title} <span aria-hidden="true">→</span>
+                        </span>
+                        <span class="d">{f.text}</span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+          </div>
+        </section>
+      </main>
+
+      <footer class="th-night sec" data-t="foot">
+        <div class="foot-space"></div>
+        <div class="wrap foot">
+          <Brand />
+          <p>[Contact address]</p>
+          <p class="copy">© 2026 Nentio Lab</p>
+        </div>
+      </footer>
+      <Thread />
+    </div>
+  </div>
+</Base>

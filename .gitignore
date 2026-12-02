@@ -24,3 +24,10 @@ pnpm-debug.log*
 .idea/
 
 /target/
+
+# generated WebAssembly bindings
+src/generated/
+
+# browser test output
+/test-results/
+/playwright-report/

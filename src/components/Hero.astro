@@ -1,0 +1,23 @@
+---
+// The opening: the statement alone, in a quiet space that the flow is shaped around.
+// The statement is real text; the runtime adds the flow and animates a copy of its
+// letters, measured from it, while the real text stays in place for screen readers.
+const statement = 'To fight for all beauty of this world.';
+const letters = [...statement].filter((ch) => ch !== ' ');
+---
+<section class="hero" data-t="hero" aria-labelledby="h-purpose">
+  <div class="hero-in" data-opening>
+    <div class="flow">
+      <canvas data-hero-canvas aria-hidden="true"></canvas>
+      <h1 id="h-purpose" class="statement" data-statement>
+        <span data-statement-text>To fight<br class="br-tall" /> for all<br class="br-wide" /> beauty<br class="br-tall" /> of this world.</span>
+        <span class="letters" data-statement-letters aria-hidden="true">
+          {letters.map((ch) => <span>{ch}</span>)}
+        </span>
+      </h1>
+    </div>
+  </div>
+  <button type="button" class="motion-btn" data-motion-toggle data-state="on" data-on="Pause motion" data-off="Play motion" data-runtime-only hidden>
+    <span class="mi" aria-hidden="true"></span><span data-motion-label>Pause motion</span>
+  </button>
+</section>
