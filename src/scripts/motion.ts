@@ -1,49 +1,22 @@
 /**
- * Site-wide motion preference.
- * "auto" follows prefers-reduced-motion; the visitor can force "on" or "off".
+ * Site-wide motion state: follows the system's prefers-reduced-motion, live.
+ * Everything that moves (figures, scroll choreography) reads `motion.on` and
+ * subscribes so it can settle to a complete, still state when motion is reduced.
  */
-export type MotionPref = 'auto' | 'on' | 'off';
-
 type Listener = () => void;
 
 const listeners = new Set<Listener>();
-let pref: MotionPref = 'auto';
+const query = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
-export const reducedMotion = (): boolean =>
-  typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+query?.addEventListener?.('change', () => listeners.forEach((fn) => fn()));
 
 export const motion = {
-  get pref(): MotionPref {
-    return pref;
-  },
-  /** Whether motion is currently playing for the visitor. */
+  /** Whether motion plays for the visitor. */
   get on(): boolean {
-    return pref === 'on' || (pref === 'auto' && !reducedMotion());
-  },
-  set(next: MotionPref): void {
-    if (next === pref) return;
-    pref = next;
-    listeners.forEach((fn) => fn());
-  },
-  toggle(): void {
-    this.set(this.on ? 'off' : 'on');
+    return !query?.matches;
   },
   subscribe(fn: Listener): () => void {
     listeners.add(fn);
     return () => listeners.delete(fn);
   },
 };
-
-/** Wire every [data-motion-toggle] button to the store and keep its label in sync. */
-export function bindMotionButtons(root: ParentNode = document): void {
-  const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]'));
-  const sync = () => {
-    const on = motion.on;
-    for (const b of buttons) {
-      b.textContent = on ? 'Pause motion' : 'Play motion';
-    }
-  };
-  for (const b of buttons) b.addEventListener('click', () => motion.toggle());
-  motion.subscribe(sync);
-  sync();
-}

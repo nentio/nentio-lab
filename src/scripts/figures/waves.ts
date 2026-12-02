@@ -56,7 +56,7 @@ export class WavesFigure extends Figure {
   }
 
   onMotionChange(): void {
-    if (this.motionPref === 'off') {
+    if (!this.allowed()) {
       this.setPlaying(false);
       this.autoEnd = 0;
     }

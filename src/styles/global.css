@@ -101,8 +101,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offse
 /* Philosophy */
 .phil{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:72px;row-gap:48px;align-items:start}
 .quote{font-family:Newsreader,'Iowan Old Style',Georgia,serif;font-style:italic;font-weight:340;font-size:40px;line-height:52px;font-variation-settings:'opsz' 48;color:var(--ink);margin:0}
-.motion-inline{min-height:44px;padding:0;border:0;border-bottom:1px solid var(--strong);background:transparent;color:var(--ink);font-family:'Public Sans',system-ui,sans-serif;font-size:15px;font-weight:500;cursor:pointer;align-self:flex-start}
-.motion-inline:hover{border-bottom-color:var(--glow)}
 
 /* Further */
 .close-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px;row-gap:8px}

@@ -1,5 +1,4 @@
 import type { Figure } from './figure';
-import { bindMotionButtons } from './motion';
 import { FlowHeroFigure } from './figures/flow-hero';
 import { InvariantFigure } from './figures/invariant';
 import { LorenzFigure } from './figures/lorenz';
@@ -49,6 +48,5 @@ function bindMenu(): void {
   });
 }
 
-bindMotionButtons();
 bindMenu();
 mountFigures();

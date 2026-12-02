@@ -39,7 +39,7 @@ export class LorenzFigure extends Figure {
   }
 
   onMotionChange(): void {
-    if (!this.cur && this.motionPref === 'off') this.newRun(true);
+    if (!this.cur && !this.allowed()) this.newRun(true);
   }
 
   private integrate(x0: number): Float32Array {

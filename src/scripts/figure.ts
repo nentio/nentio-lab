@@ -1,4 +1,4 @@
-import { motion, reducedMotion } from './motion';
+import { motion } from './motion';
 
 /** Fallback pen colours (night theme) when a CSS variable can't be read. */
 const NIGHT_PENS: Record<string, string> = {
@@ -9,7 +9,7 @@ const NIGHT_PENS: Record<string, string> = {
 /**
  * Shared engine for the animated canvas illustrations.
  * Handles DPR-aware sizing, theme pens, visibility (only animate when on screen
- * and the tab is visible), a frame-limited loop and the site motion preference.
+ * and the tab is visible), a frame-limited loop and reduced motion.
  */
 export abstract class Figure {
   readonly root: HTMLElement;
@@ -22,7 +22,6 @@ export abstract class Figure {
   /** Scale from design units to CSS px, set by begin(). */
   s = 1;
   frameTime = 0;
-  reduce = false;
   inView = false;
   pageVis = true;
   dead = false;
@@ -56,13 +55,13 @@ export abstract class Figure {
   onResize?(): void;
   onMotionChange?(): void;
 
-  get motionPref() {
-    return motion.pref;
+  /** Reduced motion: interactions complete instantly. */
+  get reduce(): boolean {
+    return !motion.on;
   }
 
   allowed(): boolean {
-    const m = motion.pref;
-    return m === 'on' || (m !== 'off' && !this.reduce);
+    return motion.on;
   }
 
   pen(k: string): string {
@@ -94,7 +93,6 @@ export abstract class Figure {
   }
 
   protected start(): void {
-    this.reduce = reducedMotion();
     this.pageVis = !document.hidden;
     if ('IntersectionObserver' in window) {
       this.io = new IntersectionObserver(

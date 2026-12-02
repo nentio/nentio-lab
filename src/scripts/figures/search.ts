@@ -44,7 +44,7 @@ export class SearchFigure extends Figure {
   }
 
   onMotionChange(): void {
-    if (!this.X && this.motionPref === 'off') this.newRun(true);
+    if (!this.X && !this.allowed()) this.newRun(true);
   }
 
   private free(x: number, y: number): boolean {

@@ -54,7 +54,7 @@ export class ParseFigure extends Figure {
   }
 
   onMotionChange(): void {
-    if (this.t < 0 && this.motionPref === 'off') {
+    if (this.t < 0 && !this.allowed()) {
       this.t = 99;
       this.draw();
     }
