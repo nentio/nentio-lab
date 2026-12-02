@@ -483,14 +483,15 @@ impl Thread {
         // The four lines reach their shared point together with the thread.
         frame.meeting = match (self.meeting, self.meeting_depth) {
             (Some(m), Some(depth)) => {
+                let point = m.at.0;
                 let reach = if live {
-                    clamp01(0.55 + (reading - depth) / 480.0)
+                    clamp01(point + (reading - depth) / 480.0)
                 } else {
                     1.0
                 };
                 Some(MeetingFrame {
                     clip_width: reach * m.view_box_width + 20.0,
-                    point_opacity: clamp01((reach - 0.53) / 0.05),
+                    point_opacity: clamp01((reach - (point - 0.02)) / 0.05),
                 })
             }
             _ => None,
@@ -849,6 +850,39 @@ mod tests {
         assert_eq!(frame.hero_shift, 0.0);
         let m = frame.meeting.map(|m| (m.clip_width, m.point_opacity));
         assert_eq!(m, Some((1312.0 + 20.0, 1.0)));
+    }
+
+    #[test]
+    fn the_lines_reach_their_point_as_it_lights_wherever_it_is() {
+        for at in [0.3, 0.5256, 0.55] {
+            let mut page = layout(390.0);
+            if let Some(m) = &mut page.meeting {
+                m.at.0 = at;
+                m.view_box_width = 390.0;
+            }
+            let t = Thread::new(&page);
+            let mut frame = Frame::default();
+            for top in (0..4000).step_by(10) {
+                t.frame(
+                    Viewport {
+                        top: f64::from(top),
+                        height: 844.0,
+                    },
+                    true,
+                    &mut frame,
+                );
+                let Some(m) = frame.meeting else {
+                    panic!("no meeting");
+                };
+                let reach = (m.clip_width - 20.0) / 390.0;
+                if reach < at - 0.02 {
+                    assert_eq!(m.point_opacity, 0.0, "{at}: lit before the lines arrive");
+                }
+                if reach > at + 0.03 {
+                    assert_eq!(m.point_opacity, 1.0, "{at}: lines passed an unlit point");
+                }
+            }
+        }
     }
 
     #[test]
