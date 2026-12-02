@@ -144,9 +144,15 @@ test.describe('without JavaScript', () => {
   test('the brand carries the Half-turn mark, and so does the icon', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.brand .mark')).toHaveCount(3);
-    const icon = await page.locator('link[rel="icon"]').getAttribute('href');
-    const response = await page.request.get(icon ?? '');
-    expect(response.headers()['content-type']).toContain('image/svg+xml');
+    for (const [type, mime] of [
+      ['[type="image/svg+xml"]', 'image/svg+xml'],
+      ['[sizes]', 'image/'],
+    ]) {
+      const href = await page.locator(`link[rel="icon"]${type}`).getAttribute('href');
+      const response = await page.request.get(href ?? '');
+      expect(response.ok()).toBe(true);
+      expect(response.headers()['content-type']).toContain(mime);
+    }
   });
 
   test('the contact address is a mail link', async ({ page }) => {
