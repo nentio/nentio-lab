@@ -45,7 +45,7 @@ export default function wasm() {
       },
       'astro:server:setup': ({ server, logger }) => {
         server.watcher.add(`${root}crates`);
-        server.watcher.on('change', (file) => {
+        server.watcher.on('all', (_event, file) => {
           if (!file.startsWith(`${root}crates`) || !/\.(rs|toml)$/.test(file)) return;
           try {
             buildWasm();
