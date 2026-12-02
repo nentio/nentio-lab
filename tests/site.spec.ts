@@ -136,6 +136,14 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('heading', { level: 2 })).toHaveCount(4);
     await expect(page.locator('[data-runtime-only]').first()).toBeHidden();
   });
+
+  test('the brand carries the Half-turn mark, and so does the icon', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.brand .mark')).toHaveCount(3);
+    const icon = await page.locator('link[rel="icon"]').getAttribute('href');
+    const response = await page.request.get(icon ?? '');
+    expect(response.headers()['content-type']).toContain('image/svg+xml');
+  });
 });
 
 test.describe('on a phone', () => {

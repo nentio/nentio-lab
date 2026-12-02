@@ -7,6 +7,7 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+const icon = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`;
 
 // GitHub Pages cannot send headers, so the policy is a meta element. The page loads only
 // its own files; WebAssembly needs 'wasm-unsafe-eval' to compile. Development keeps the
@@ -35,8 +36,7 @@ const csp = [
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <!-- The design has no icon yet; an empty one stops browsers requesting /favicon.ico. -->
-    <link rel="icon" href="data:," />
+    <link rel="icon" href={icon} type="image/svg+xml" />
   </head>
   <body class="th-night">
     <slot />

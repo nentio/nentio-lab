@@ -287,6 +287,15 @@ button:focus-visible {
   font-weight: 350;
 }
 
+.brand .mark {
+  display: inline-block;
+  width: 0.74em;
+  height: 1.04em;
+  margin-right: 0.42em;
+  vertical-align: -0.19em;
+  overflow: visible;
+}
+
 .nav ul {
   display: flex;
   gap: 40px;
