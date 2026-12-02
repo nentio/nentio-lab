@@ -144,6 +144,13 @@ test.describe('without JavaScript', () => {
     const response = await page.request.get(icon ?? '');
     expect(response.headers()['content-type']).toContain('image/svg+xml');
   });
+
+  test('the contact address is a mail link', async ({ page }) => {
+    await page.goto('/');
+    const contact = page.locator('footer a[href^="mailto:"]');
+    await expect(contact).toHaveText('w3lt@nent.io');
+    await expect(contact).toHaveAttribute('href', 'mailto:w3lt@nent.io');
+  });
 });
 
 test.describe('on a phone', () => {
