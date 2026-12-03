@@ -1,6 +1,7 @@
 ---
-// The brand: the Half-turn mark, then the wordmark, "Nentio" a little heavier than "Lab".
-// The mark is the design's text-weight symbol, drawn in the text colour. It links home.
+// The brand: the Half-turn mark stands in for the N of "Nentio", so it reads "[mark]entio Lab",
+// "Nentio" a little heavier than "Lab". The mark is drawn in the text colour at cap height.
+// The link carries the full name, since the mark itself is hidden from assistive technology.
 const home = import.meta.env.BASE_URL;
 ---
-<a class="brand" href={home}><svg class="mark" viewBox="20.5 8.5 59 83" aria-hidden="true"><path d="M25 87 L25 13 L40.48 35.91" fill="none" stroke="currentColor" stroke-width="11.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M75 13 L75 87 L59.52 64.09" fill="none" stroke="currentColor" stroke-width="11.7" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="50" cy="50" r="7.46" fill="currentColor"></circle></svg><span class="b1">Nentio</span> <span class="b2">Lab</span></a>
+<a class="brand" href={home} aria-label="Nentio Lab"><svg class="mark" viewBox="20.5 8.5 59 83" aria-hidden="true"><path d="M25 87 L25 13 L40.48 35.91" fill="none" stroke="currentColor" stroke-width="11.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M75 13 L75 87 L59.52 64.09" fill="none" stroke="currentColor" stroke-width="11.7" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="50" cy="50" r="7.46" fill="currentColor"></circle></svg><span class="b1">entio</span> <span class="b2">Lab</span></a>

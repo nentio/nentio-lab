@@ -289,10 +289,11 @@ button:focus-visible {
 
 .brand .mark {
   display: inline-block;
-  width: 0.74em;
-  height: 1.04em;
-  margin-right: 0.42em;
-  vertical-align: -0.19em;
+  /* Cap height of Newsreader, on the baseline: the mark is the N of "Nentio". */
+  width: 0.51em;
+  height: 0.72em;
+  margin-right: 0.05em;
+  vertical-align: baseline;
   overflow: visible;
 }
 

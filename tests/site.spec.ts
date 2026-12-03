@@ -144,6 +144,8 @@ test.describe('without JavaScript', () => {
   test('the brand carries the Half-turn mark, and so does the icon', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.brand .mark')).toHaveCount(3);
+    // The mark is the N, so the visible text is "entio Lab": the link names the lab in full.
+    await expect(page.locator('.hdr .brand')).toHaveAccessibleName('Nentio Lab');
     for (const [type, mime] of [
       ['[type="image/svg+xml"]', 'image/svg+xml'],
       ['[sizes]', 'image/'],
