@@ -257,14 +257,20 @@ button:focus-visible {
   top: 16px;
 }
 
+/* Text kept for copying and search, but not drawn. It stays inline: a block box (as
+   position: absolute makes) would break the word in two. */
+.vh {
+  font-size: 0;
+}
+
 /* ---------- header and menu ---------- */
 .hdr {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-top: 24px;
-  padding-bottom: 24px;
+  max-width: none;
+  padding: 24px 32px;
   position: relative;
   z-index: 2;
 }
@@ -289,10 +295,11 @@ button:focus-visible {
 
 .brand .mark {
   display: inline-block;
-  width: 0.74em;
-  height: 1.04em;
-  margin-right: 0.42em;
-  vertical-align: -0.19em;
+  /* Cap height of Newsreader, on the baseline: the mark is the N of "Nentio". */
+  width: 0.51em;
+  height: 0.72em;
+  margin-right: 0.05em;
+  vertical-align: baseline;
   overflow: visible;
 }
 
