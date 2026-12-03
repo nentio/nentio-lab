@@ -16,7 +16,7 @@ use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 use wasm_bindgen::closure::Closure;
 use wasm_bindgen::{JsCast, JsValue};
-use web_sys::{Document, Element, HtmlElement, MediaQueryList, Window};
+use web_sys::{Document, Element, MediaQueryList, Window};
 
 const REDUCED_MOTION: &str = "(prefers-reduced-motion: reduce)";
 /// The longest step the clocks take, so a stalled tab does not jump on return.
@@ -32,7 +32,6 @@ struct App {
     figures: Vec<Figure>,
     philosophy: Option<Philosophy>,
     choreography: Option<Choreography>,
-    motion_controls: Vec<HtmlElement>,
     /// The frame callback, and whether a frame has been requested.
     on_frame: Option<js_sys::Function>,
     frame_requested: bool,
@@ -81,7 +80,6 @@ pub fn start() -> Result<()> {
     let reduced_query: Option<MediaQueryList> = window.match_media(REDUCED_MOTION)?;
     let motion = Motion {
         reduced: reduced_query.as_ref().is_some_and(MediaQueryList::matches),
-        ..Motion::default()
     };
     let now = window.performance().map_or(0.0, |p| p.now());
 
@@ -101,7 +99,6 @@ pub fn start() -> Result<()> {
         None => None,
     };
     let choreography = optional("scroll choreography", Choreography::new(&root));
-    let motion_controls = find_all::<HtmlElement>(&root, "[data-motion-toggle]")?;
 
     let app = Rc::new(RefCell::new(App {
         window: window.clone(),
@@ -112,7 +109,6 @@ pub fn start() -> Result<()> {
         figures,
         philosophy,
         choreography,
-        motion_controls,
         on_frame: None,
         frame_requested: false,
         last_frame: None,
@@ -161,15 +157,8 @@ pub fn start() -> Result<()> {
                 with_app(&w, |app| {
                     app.set_motion(Motion {
                         reduced: q.matches(),
-                        ..app.motion
-                    })
+                    });
                 });
-            })?);
-        }
-        for button in &a.motion_controls {
-            let w = weak.clone();
-            listeners.push(Listener::new(button, "click", move |_| {
-                with_app(&w, |app| app.set_motion(app.motion.toggled()));
             })?);
         }
         for (index, figure_controls) in controls {
@@ -378,7 +367,6 @@ impl App {
                 }
             }
         }
-        self.update_motion_controls();
         self.scrolled = true;
         self.request_frame();
     }
@@ -395,26 +383,6 @@ impl App {
         for f in &self.figures {
             f.reveal_controls();
         }
-        // Pausing motion only means something if a moving part started.
-        if self.hero.is_some() || self.philosophy.is_some() || !self.figures.is_empty() {
-            for button in &self.motion_controls {
-                button.set_hidden(false);
-            }
-        }
-        self.update_motion_controls();
         self.request_frame();
-    }
-
-    fn update_motion_controls(&self) {
-        let on = self.motion.enabled();
-        for button in &self.motion_controls {
-            if let Some(label) = button.get_attribute(if on { "data-on" } else { "data-off" }) {
-                match button.query_selector("[data-motion-label]").ok().flatten() {
-                    Some(target) => target.set_text_content(Some(&label)),
-                    None => button.set_text_content(Some(&label)),
-                }
-            }
-            dom::set_attribute(button, "data-state", if on { "on" } else { "off" });
-        }
     }
 }

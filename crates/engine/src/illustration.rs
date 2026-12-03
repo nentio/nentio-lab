@@ -72,7 +72,7 @@ impl Illustration {
         }
     }
 
-    /// Motion was paused: stop anything running and show the finished result.
+    /// Motion was reduced: stop anything running and show the finished result.
     pub fn rest(&mut self) {
         if let Self::Waves(w) = self {
             w.stop();
@@ -80,9 +80,9 @@ impl Illustration {
         self.complete();
     }
 
-    /// Carries out a control's action. `animate` is false when motion is paused or
-    /// reduced; the result is then shown at once. Returns whether the action
-    /// applies to this illustration.
+    /// Carries out a control's action. `animate` is false when motion is reduced; the
+    /// result is then shown at once. Returns whether the action applies to this
+    /// illustration.
     pub fn act(&mut self, action: Action, animate: bool) -> bool {
         match (self, action) {
             // Waves only play while motion is allowed; otherwise they stay complete and still.

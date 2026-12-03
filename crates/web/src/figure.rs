@@ -130,7 +130,7 @@ impl Figure {
         self.needs_draw = true;
     }
 
-    /// Motion was paused: stop and show the finished result.
+    /// Motion was reduced: stop and show the finished result.
     pub fn rest(&mut self) {
         self.illustration.rest();
         self.scrubbed = false;
@@ -154,7 +154,7 @@ impl Figure {
             self.needs_draw = true;
         }
         self.scrubbed = false;
-        // With motion paused or reduced, a control shows its result at once.
+        // With reduced motion, a control shows its result at once.
         if self.illustration.act(action, motion.enabled()) {
             self.update_toggles();
             self.needs_draw = true;
@@ -176,7 +176,7 @@ impl Figure {
 
     /// Advances and draws one frame if needed. Returns whether it wants another.
     pub fn frame(&mut self, dt: f64, motion: Motion, page_visible: bool) -> bool {
-        // Pausing motion stops everything; an illustration resumes when motion returns.
+        // Reduced motion stops everything; an illustration resumes when motion returns.
         let running =
             self.in_view && page_visible && motion.enabled() && self.illustration.is_running();
         if running {

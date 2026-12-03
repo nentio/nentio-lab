@@ -1,5 +1,6 @@
 ---
 import Brand from './Brand.astro';
+import Contact from './Contact.astro';
 
 // Destinations are placeholders in the design: only the homepage exists so far.
 const links = ['Research', 'Projects', 'Philosophy', 'About'];
@@ -12,7 +13,7 @@ const links = ['Research', 'Projects', 'Philosophy', 'About'];
   <ul>
     {links.map((label) => <li><a class="big-link" href="#">{label}</a></li>)}
   </ul>
-  <p class="contact">[Contact address]</p>
+  <p class="contact"><Contact /></p>
 </nav>
 <header class="wrap hdr">
   <Brand />
