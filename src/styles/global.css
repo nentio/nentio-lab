@@ -257,14 +257,10 @@ button:focus-visible {
   top: 16px;
 }
 
-/* Text kept for copying and search, but not drawn. */
+/* Text kept for copying and search, but not drawn. It stays inline: a block box (as
+   position: absolute makes) would break the word in two. */
 .vh {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  font-size: 0;
 }
 
 /* ---------- header and menu ---------- */

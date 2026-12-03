@@ -146,6 +146,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.brand .mark')).toHaveCount(3);
     // The mark is drawn as the N of "Nentio"; a hidden N keeps the brand's text whole.
     await expect(page.locator('.brand')).toHaveText(Array(3).fill('Nentio Lab'));
+    await expect(page.locator('.hdr .brand')).toHaveText('Nentio Lab', { useInnerText: true });
     for (const brand of await page.locator('.hdr .brand, footer .brand').all()) {
       await expect(brand).toHaveAccessibleName('Nentio Lab');
     }
