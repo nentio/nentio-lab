@@ -282,15 +282,8 @@ button:focus-visible {
   color: var(--ink);
   text-decoration: none;
   letter-spacing: -0.005em;
-  font-variation-settings: 'opsz' 36;
-}
-
-.brand .b1 {
-  font-weight: 500;
-}
-
-.brand .b2 {
   font-weight: 350;
+  font-variation-settings: 'opsz' 36;
 }
 
 .brand .mark {
