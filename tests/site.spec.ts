@@ -185,3 +185,56 @@ test.describe('on a phone', () => {
     await expect(menu).toBeHidden();
   });
 });
+
+test.describe('the Projects page', () => {
+  test('lists each project by name, with where it lives', async ({ page }) => {
+    const found = problems(page);
+    await page.goto('/projects/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+      'Rin',
+      'Rinee',
+      'Rinora',
+      'Rintria',
+    ]);
+    await expect(page.locator('.pj-count')).toHaveText('4 projects, by name');
+    for (const [name, repository] of [
+      ['Rin', 'https://github.com/w3lt/rin'],
+      ['Rinee', 'https://github.com/w3lt/rinee'],
+      ['Rinora', 'https://github.com/nentio/rinora'],
+      ['Rintria', 'https://github.com/nentio/rintria'],
+    ]) {
+      await expect(page.getByRole('link', { name: `Source: ${name}`, exact: true })).toHaveAttribute(
+        'href',
+        repository,
+      );
+    }
+    // Nothing on the page is drawn by the runtime, so it is not loaded.
+    await expect(page.locator('script[src]')).toHaveCount(0);
+    expect(found).toEqual([]);
+  });
+
+  test('the header marks it as the current page', async ({ page }) => {
+    await page.goto('/projects/');
+    const current = page.locator('.hdr .nav a[aria-current="page"]');
+    await expect(current).toHaveText('Projects');
+  });
+});
+
+test.describe('links to the Projects page', () => {
+  test('the header and Further lead to it, and Philosophy is no longer offered', async ({ page }) => {
+    await page.goto('/');
+    for (const nav of [
+      page.locator('.hdr .nav'),
+      page.locator('#menu'),
+      page.locator('.close-grid'),
+    ]) {
+      await expect(nav.getByRole('link', { name: /Philosophy/, includeHidden: true })).toHaveCount(0);
+      const projects = nav.getByRole('link', { name: /^Projects/, includeHidden: true });
+      await expect(projects).toHaveAttribute('href', '/projects/');
+    }
+    await page.locator('.close-grid').getByRole('link', { name: /^Projects/ }).click();
+    await expect(page).toHaveURL(/\/projects\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
+  });
+});
