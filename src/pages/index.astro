@@ -9,15 +9,16 @@ import Horizon from '../components/Horizon.astro';
 import Illustration from '../components/Illustration.astro';
 import Lattice from '../components/Lattice.astro';
 import Thread from '../components/Thread.astro';
+import { sitePath } from '../lib/paths';
 
 const description =
   'Nentio Lab is an independent, interdisciplinary research and engineering laboratory working across physics, computational science, artificial intelligence and software.';
 
-// Destinations are placeholders in the design: only the homepage exists so far.
+// Research and About are placeholders in the design: they have no page yet.
 const further = [
-  { title: 'Research', text: 'What we study, and what we find.' },
-  { title: 'Projects', text: 'What we have made from it.' },
-  { title: 'About', text: 'Who we are, and how to reach us.' },
+  { title: 'Research', text: 'What we study, and what we find.', href: '#' },
+  { title: 'Projects', text: 'What we have made from it.', href: sitePath('projects/') },
+  { title: 'About', text: 'Who we are, and how to reach us.', href: '#' },
 ];
 ---
 <Base title="Nentio Lab" description={description}>
@@ -241,7 +242,7 @@ const further = [
                 {
                   further.map((f) => (
                     <li>
-                      <a class="close-link" href="#">
+                      <a class="close-link" href={f.href}>
                         <span class="t">
                           {f.title} <span aria-hidden="true">→</span>
                         </span>
