@@ -1,9 +1,20 @@
 ---
 import Brand from './Brand.astro';
 import Contact from './Contact.astro';
+import { sitePath } from '../lib/paths';
 
-// Destinations are placeholders in the design: only the homepage exists so far.
-const links = ['Research', 'Projects', 'Philosophy', 'About'];
+interface Props {
+  /** The label of the page being shown, marked as current. */
+  current?: string;
+}
+const { current } = Astro.props;
+
+// Research and About are placeholders in the design: they have no page yet.
+const links = [
+  { label: 'Research', href: '#' },
+  { label: 'Projects', href: sitePath('projects/') },
+  { label: 'About', href: '#' },
+];
 ---
 <nav id="menu" class="menu th-night" popover aria-label="Menu">
   <div class="menu-top">
@@ -11,7 +22,15 @@ const links = ['Research', 'Projects', 'Philosophy', 'About'];
     <button type="button" class="menu-btn" popovertarget="menu" popovertargetaction="hide">Close</button>
   </div>
   <ul>
-    {links.map((label) => <li><a class="big-link" href="#">{label}</a></li>)}
+    {
+      links.map(({ label, href }) => (
+        <li>
+          <a class="big-link" href={href} aria-current={label === current ? 'page' : undefined}>
+            {label}
+          </a>
+        </li>
+      ))
+    }
   </ul>
   <p class="contact"><Contact /></p>
 </nav>
@@ -19,7 +38,15 @@ const links = ['Research', 'Projects', 'Philosophy', 'About'];
   <Brand />
   <nav class="nav" aria-label="Main">
     <ul>
-      {links.map((label) => <li><a href="#">{label}</a></li>)}
+      {
+        links.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-current={label === current ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </nav>
   <button type="button" class="menu-btn" popovertarget="menu">Menu</button>

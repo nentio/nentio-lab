@@ -318,6 +318,11 @@ button:focus-visible {
   border-bottom-color: var(--strong);
 }
 
+.nav a[aria-current='page'] {
+  color: var(--ink);
+  border-bottom-color: var(--glow);
+}
+
 .menu-btn {
   display: none;
   align-items: center;
@@ -756,7 +761,7 @@ button:focus-visible {
 
 .close-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 32px;
   row-gap: 8px;
 }
@@ -876,10 +881,6 @@ button:focus-visible {
   .row-c {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 72px;
-  }
-
-  .close-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -1,0 +1,158 @@
+/* The Projects page — the "P1 · Directory" design as it shows a small collection. */
+
+.pj-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: 72px;
+  row-gap: 28px;
+  align-items: end;
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
+.pj-h1 {
+  font-family: Newsreader, 'Iowan Old Style', Georgia, serif;
+  font-weight: 340;
+  font-size: 64px;
+  line-height: 70px;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 60;
+}
+
+.pj-lede {
+  max-width: 640px;
+  margin-top: 16px;
+  font-family: Newsreader, 'Iowan Old Style', Georgia, serif;
+  font-size: 21px;
+  line-height: 31px;
+  font-weight: 350;
+  font-variation-settings: 'opsz' 20;
+  color: var(--muted);
+}
+
+.pj-body {
+  padding-bottom: 120px;
+}
+
+.pj-head {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 12px;
+}
+
+.pj-count {
+  font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.pj-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 220px 280px;
+  column-gap: 24px;
+  align-items: start;
+  padding: 32px 0 36px;
+  border-top: 1px solid var(--rule);
+}
+
+.pj-sign {
+  padding-top: 4px;
+  color: var(--ink);
+}
+
+.pj-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pj-name {
+  font-family: Newsreader, 'Iowan Old Style', Georgia, serif;
+  font-size: 44px;
+  line-height: 50px;
+  font-weight: 330;
+}
+
+.pj-pur {
+  font-family: Newsreader, 'Iowan Old Style', Georgia, serif;
+  font-size: 21px;
+  line-height: 31px;
+  color: var(--muted);
+}
+
+.pj-meta {
+  padding-top: 6px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted);
+}
+
+.pj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding-top: 2px;
+}
+
+.lnk {
+  display: inline-block;
+  padding: 6px 0 2px;
+  border-bottom: 1px solid var(--strong);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lnk:hover {
+  border-bottom-color: var(--glow);
+}
+
+.pj-foot-line {
+  width: 100%;
+  height: 40px;
+}
+
+@container home (max-width: 1100px) {
+  .pj-row {
+    grid-template-columns: 44px minmax(0, 1fr) 200px;
+  }
+
+  .pj-links {
+    grid-column: 2 / -1;
+  }
+}
+
+@container home (max-width: 980px) {
+  .pj-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container home (max-width: 760px) {
+  .pj-h1 {
+    font-size: 44px;
+    line-height: 50px;
+  }
+
+  .pj-lede {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .pj-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .pj-meta,
+  .pj-links {
+    grid-column: 2;
+  }
+
+  .pj-name {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}

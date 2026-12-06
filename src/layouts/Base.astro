@@ -1,15 +1,17 @@
 ---
 import '../styles/fonts.css';
 import '../styles/global.css';
+import { sitePath } from '../lib/paths';
 
 interface Props {
   title: string;
   description: string;
+  /** Loads the interactive runtime, which draws the homepage's opening, figures and thread. */
+  runtime?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, runtime = true } = Astro.props;
 // The icon is the design's Half-turn favicon.svg; favicon.ico is the same drawing rendered
 // at 16, 32 and 48 px for browsers that cannot show an SVG icon.
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // GitHub Pages cannot send headers, so the policy is a meta element. The page loads only
 // its own files; WebAssembly needs 'wasm-unsafe-eval' to compile. Development keeps the
@@ -38,13 +40,17 @@ const csp = [
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <link rel="icon" href={`${base}/favicon.ico`} sizes="32x32" />
-    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={sitePath('favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={sitePath('favicon.svg')} type="image/svg+xml" />
   </head>
   <body class="th-night">
     <slot />
-    <script>
-      import '../scripts/runtime';
-    </script>
+    {
+      runtime && (
+        <script>
+          import '../scripts/runtime';
+        </script>
+      )
+    }
   </body>
 </html>

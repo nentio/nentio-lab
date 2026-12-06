@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Contact from '../components/Contact.astro';
+import Header from '../components/Header.astro';
+import { projects } from '../data/projects';
+import '../styles/projects.css';
+
+const description =
+  'The projects of Nentio Lab: what we are making, and what each thing is for.';
+
+// The "P1 · Directory" design, as it shows a small collection: every project by name, large,
+// with no search, filters or letters; those arrive only as the collection grows.
+const list = projects.toSorted((a, b) => a.name.localeCompare(b.name, 'en'));
+const count = `${list.length} ${list.length === 1 ? 'project' : 'projects'}, by name`;
+---
+<Base title="Projects — Nentio Lab" description={description} runtime={false}>
+  <div class="cq">
+    <div class="page th-night sec">
+      <a class="skip" href="#main">Skip to content</a>
+      <Header current="Projects" />
+
+      <main id="main">
+        <div class="wrap">
+          <div class="pj-intro">
+            <div>
+              <h1 class="pj-h1">Projects</h1>
+              <p class="pj-lede">What we are making, and what each thing is for.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap pj-body">
+          <p class="pj-head pj-count">{count}</p>
+          <ul class="pj-list">
+            {
+              list.map((p) => (
+                <li class="pj-row">
+                  <span class="pj-sign">
+                    {p.sign === 'rinee' && (
+                      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36">
+                        <line x1="8" y1="9" x2="28" y2="9" class="s-ink" stroke-width="2" stroke-linecap="butt" />
+                        <line x1="8" y1="18" x2="22.1" y2="18" class="s-ink" stroke-width="2" stroke-linecap="butt" />
+                        <rect x="8" y="26" width="2" height="2" class="f-ink" />
+                        <rect x="17" y="26" width="2" height="2" class="f-ink" />
+                        <rect x="26" y="26" width="2" height="2" class="f-ink" />
+                        <line x1="27" y1="27" x2="33.7" y2="29.2" class="s-ink" stroke-width="1.25" stroke-linecap="round" />
+                      </svg>
+                    )}
+                    {p.sign === 'rin' && (
+                      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36">
+                        <path d="M 9 9 H 18 V 18 H 27 V 27" class="s-ink" stroke-width="1.0" stroke-linecap="square" stroke-linejoin="round" />
+                        <rect x="8" y="8" width="2" height="2" class="f-ink" />
+                        <rect x="17" y="17" width="2" height="2" class="f-ink" />
+                        <rect x="26" y="26" width="2" height="2" class="f-ink" />
+                        <line x1="27" y1="27" x2="33.7" y2="29.2" class="s-ink" stroke-width="1.25" stroke-linecap="round" />
+                      </svg>
+                    )}
+                  </span>
+                  <div class="pj-main">
+                    <h2 class="pj-name">{p.name}</h2>
+                    <p class="pj-pur">{p.purpose}</p>
+                  </div>
+                  <p class="pj-meta">
+                    {p.kind} · {p.stage}
+                    <br />
+                    Updated {p.updated}
+                  </p>
+                  <ul class="pj-links">
+                    {
+                      p.links.map((l) => (
+                        <li>
+                          <a class="lnk" href={l.href} aria-label={`${l.label}: ${p.name}`}>
+                            {l.label}
+                          </a>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </main>
+
+      <footer class="th-night sec">
+        <svg class="pj-foot-line" aria-hidden="true" viewBox="0 0 1440 40" preserveAspectRatio="none">
+          <path d="M0 23.9L24.1 25.1L53 25.6L81.9 25L144.5 22.9L183 22.8L216.7 23.9L293.8 28.2L317.9 28.8L337.1 28.6L361.2 27.6L385.3 25.7L409.4 23.1L462.3 16.6L491.2 13.8L520.1 12.2L544.2 11.9L573.1 12.5L645.4 16.2L679.1 17.1L717.6 16.6L799.5 13.7L818.7 13.6L838 14L857.3 15L881.3 16.9L953.6 25.2L982.5 28L1011.4 29.7L1035.5 29.9L1069.2 28.8L1146.2 23.4L1184.7 21.8L1223.3 21.7L1300.3 23.5L1319.6 23.5L1338.9 23L1358.1 22L1377.4 20.5L1440 13.9" class="s-twi" stroke-width="1" vector-effect="non-scaling-stroke" transform="translate(0,3)" />
+          <path d="M0 23.9L24.1 25.1L53 25.6L81.9 25L144.5 22.9L183 22.8L216.7 23.9L293.8 28.2L317.9 28.8L337.1 28.6L361.2 27.6L385.3 25.7L409.4 23.1L462.3 16.6L491.2 13.8L520.1 12.2L544.2 11.9L573.1 12.5L645.4 16.2L679.1 17.1L717.6 16.6L799.5 13.7L818.7 13.6L838 14L857.3 15L881.3 16.9L953.6 25.2L982.5 28L1011.4 29.7L1035.5 29.9L1069.2 28.8L1146.2 23.4L1184.7 21.8L1223.3 21.7L1300.3 23.5L1319.6 23.5L1338.9 23L1358.1 22L1377.4 20.5L1440 13.9" class="s-glow" stroke-width="1.75" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="wrap foot">
+          <Brand />
+          <p><Contact /></p>
+          <p class="copy">© 2026 Nentio Lab</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+</Base>

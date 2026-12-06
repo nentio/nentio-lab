@@ -4,13 +4,14 @@ The website of Nentio Lab: a static site built with [Astro](https://astro.build)
 drawings, animation and scroll choreography are written in Rust and run as WebAssembly.
 
 The design is the "Nentio Lab — Archetype 002" design canvas (refined homepage, with the
-scroll choreography); it is the reference for layout, type, content and motion.
+scroll choreography; the Projects page is its "P1 · Directory" option); it is the reference
+for layout, type, content and motion.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `src/` | The page: markup, styles, fonts, and the script that loads the runtime. |
+| `src/` | The pages: markup, styles, fonts, and the script that loads the runtime. The projects the Projects page lists are in `src/data/projects.ts`. |
 | `crates/engine` | Platform-independent Rust, with no dependencies: the flow field and contours behind the opening, the four illustrations, the closed curve, the letters' motion, and the thread's routing. It produces drawing commands and numbers, never touches a browser, and is tested natively. |
 | `crates/web` | The browser runtime: reads the layout, listens to the browser, schedules frames, and replays the engine's drawings onto canvases. |
 | `integrations/wasm.mjs` | An Astro integration that compiles `crates/web` to WebAssembly and generates its bindings into `src/generated/web` before `dev`, `build` and `check`, and again whenever Rust sources change during `dev`. |
