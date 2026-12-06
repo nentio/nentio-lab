@@ -1,6 +1,7 @@
 ---
 import Brand from './Brand.astro';
 import Contact from './Contact.astro';
+import { sitePath } from '../lib/paths';
 
 interface Props {
   /** The label of the page being shown, marked as current. */
@@ -9,10 +10,9 @@ interface Props {
 const { current } = Astro.props;
 
 // Research and About are placeholders in the design: they have no page yet.
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const links = [
   { label: 'Research', href: '#' },
-  { label: 'Projects', href: `${base}/projects/` },
+  { label: 'Projects', href: sitePath('projects/') },
   { label: 'About', href: '#' },
 ];
 ---
