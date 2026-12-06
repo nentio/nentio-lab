@@ -5,8 +5,10 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  /** Loads the interactive runtime, which draws the homepage's opening, figures and thread. */
+  runtime?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, runtime = true } = Astro.props;
 // The icon is the design's Half-turn favicon.svg; favicon.ico is the same drawing rendered
 // at 16, 32 and 48 px for browsers that cannot show an SVG icon.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -43,8 +45,12 @@ const csp = [
   </head>
   <body class="th-night">
     <slot />
-    <script>
-      import '../scripts/runtime';
-    </script>
+    {
+      runtime && (
+        <script>
+          import '../scripts/runtime';
+        </script>
+      )
+    }
   </body>
 </html>

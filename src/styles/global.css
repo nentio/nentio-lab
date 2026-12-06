@@ -318,6 +318,11 @@ button:focus-visible {
   border-bottom-color: var(--strong);
 }
 
+.nav a[aria-current='page'] {
+  color: var(--ink);
+  border-bottom-color: var(--glow);
+}
+
 .menu-btn {
   display: none;
   align-items: center;
